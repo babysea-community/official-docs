@@ -56,7 +56,17 @@ If no billing data exists yet, the page shows checkout options for available pla
 
 ## Low-balance alerts
 
-The **Low Balance Alerts** card lets the `primary-owner` manage alert thresholds and delivery channels. The same settings are available from [notifications](/setup/notifications). See [credits, low-balance alerts](/dashboard/credits#low-balance-alerts) for the defaults, channels, and webhook event.
+The **Low Balance Alerts** card lets the `primary-owner` manage alert thresholds and delivery channels.
+
+| Setting    | Description                                                           |
+| ---------- | --------------------------------------------------------------------- |
+| Enabled    | Turns low-balance alerts on or off for the account.                   |
+| Thresholds | Dollar amounts that trigger alerts when the balance drops below them. |
+| In-app     | Sends an in-app notification.                                         |
+| Email      | Sends an email to the account owner.                                  |
+| Webhook    | Sends the `credits.low_balance` webhook event.                        |
+
+Each threshold fires once while the balance remains below it. Adding or refunding credits re-arms thresholds that the balance rises above. See [credits](/dashboard/credits#low-balance-alerts) for defaults and [webhooks](/setup/webhooks#credit-alert-payload) for the `credits.low_balance` payload.
 
 ## Retention by plan
 

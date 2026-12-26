@@ -45,12 +45,10 @@
             "group": "Get started",
             "icon": "rocket",
             "pages": [
-              "quickstart",
               "setup/api",
               "setup/generations",
               "setup/sdk",
-              "setup/webhooks",
-              "setup/notifications"
+              "setup/webhooks"
             ]
           },
           {
