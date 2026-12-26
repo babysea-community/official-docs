@@ -4,8 +4,8 @@
   "name": "BabySea Docs",
   "colors": {
     "primary": "#52a9ff",
-    "light": "#1a5fb4",
-    "dark": "#52a9ff"
+    "light": "#52a9ff",
+    "dark": "#1a5fb4"
   },
   "favicon": "/static/favicon.ico",
   "navigation": {
@@ -15,8 +15,8 @@
           "anchor": "Templates",
           "icon": "cube",
           "color": {
-            "light": "#1a5fb4",
-            "dark": "#52a9ff"
+            "light": "#52a9ff",
+            "dark": "#1a5fb4"
           },
           "href": "https://babysea.ai/templates"
         },
@@ -24,8 +24,8 @@
           "anchor": "API references",
           "icon": "file-code",
           "color": {
-            "light": "#1a5fb4",
-            "dark": "#52a9ff"
+            "light": "#52a9ff",
+            "dark": "#1a5fb4"
           },
           "href": "https://babysea.ai/api-references"
         },
@@ -33,8 +33,8 @@
           "anchor": "Playground",
           "icon": "play",
           "color": {
-            "light": "#1a5fb4",
-            "dark": "#52a9ff"
+            "light": "#52a9ff",
+            "dark": "#1a5fb4"
           },
           "href": "https://us.babysea.ai/playground"
         }
