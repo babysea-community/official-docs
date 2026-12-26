@@ -1,11 +1,15 @@
 ---
 title: 'Settings'
-description: 'Team identity, slug, avatar, and danger-zone actions'
+description: 'Team identity, personal profile, authentication methods, and account management'
 ---
 
-Settings controls team account identity. It is separate from personal profile settings.
+Settings manages account configuration across two tabs: Team and Personal.
 
-## Access
+## Team
+
+Team settings control the team account identity and lifecycle.
+
+### Access
 
 | Role            | Can view | Can edit |
 | --------------- | :------: | :------: |
@@ -13,9 +17,9 @@ Settings controls team account identity. It is separate from personal profile se
 | `owner`         |   Yes    |    No    |
 | `member`        |   Yes    |    No    |
 
-The page is visible to team members, but editing is restricted to the `primary-owner`.
+The tab is visible to all team members. Editing is restricted to the `primary-owner`.
 
-## Editable fields
+### Editable fields
 
 | Field     | Description                                |
 | --------- | ------------------------------------------ |
@@ -23,15 +27,47 @@ The page is visible to team members, but editing is restricted to the `primary-o
 | Avatar    | Team picture shown in the dashboard.       |
 | Slug      | URL segment used in team dashboard routes. |
 
-Changing a team slug changes dashboard URLs for that team. Share the new URL with team members if they have bookmarked account pages.
+Changing a team slug changes dashboard URLs for that team.
 
-## Danger zone
+### Danger zone
 
-Team deletion appears only when it is enabled for the account. When available, only the `primary-owner` can delete the team.
+Team deletion appears only when enabled for the account. Only the `primary-owner` can delete the team.
 
 <Warning>
   Team deletion is destructive. Review billing, API keys, webhooks, custom
   domains, logs, and stored generations before deleting a team.
+</Warning>
+
+---
+
+## Personal
+
+Personal settings control user-level identity and authentication. These settings follow the user, not a specific team account.
+
+### What the personal tab covers
+
+| Area               | Description                                                 |
+| ------------------ | ----------------------------------------------------------- |
+| Display name       | Name shown in the dashboard and account UI.                 |
+| Avatar             | Personal profile image.                                     |
+| Email and password | Available when password authentication is enabled.          |
+| Magic link or OTP  | Available when those auth providers are enabled.            |
+| OAuth identities   | Link or unlink identities when identity linking is enabled. |
+| MFA                | Configure multi-factor authentication when enabled.         |
+| Account deletion   | Available only when account deletion is enabled.            |
+
+### Authentication changes
+
+Authentication updates may redirect through the configured auth callback path and return to settings after completion.
+
+### Account deletion
+
+Personal account deletion appears only when enabled. Review teams, API keys, billing, credits, and active webhooks before deleting.
+
+<Warning>
+  Deleting a personal account can remove or affect resources associated with
+  owned accounts. Transfer ownership before deleting if teammates still need
+  access.
 </Warning>
 
 ## Related pages
@@ -40,7 +76,7 @@ Team deletion appears only when it is enabled for the account. When available, o
   <Card icon="users" href="/dashboard/members" title="Members">
     Invite members and manage roles.
   </Card>
-  <Card icon="user" href="/dashboard/my-profile" title="My profile">
-    Manage your personal identity and auth settings.
+  <Card icon="credit-card" href="/dashboard/billing" title="Billing">
+    Subscriptions, credit packs, and billing portal.
   </Card>
 </CardGroup>

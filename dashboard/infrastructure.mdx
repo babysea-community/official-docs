@@ -1,11 +1,15 @@
 ---
-title: 'Domains'
-description: 'Enterprise custom API domain configuration'
+title: 'Infrastructure'
+description: 'Custom API domains, bring-your-own-key, and bring-your-own-storage'
 ---
 
-Domains let Enterprise accounts use a custom API hostname instead of the default regional BabySea endpoint.
+Infrastructure manages external integrations for the account. The page has three tabs: Domains, BYOK, and BYOS.
 
-## Availability
+## Domains
+
+Custom API domains let Enterprise accounts use their own hostname instead of the default regional BabySea endpoint.
+
+### Availability
 
 | Plan       | Custom API domain |
 | ---------- | :---------------: |
@@ -17,7 +21,7 @@ Domains let Enterprise accounts use a custom API hostname instead of the default
 
 Only the `custom` domain type is supported. Each account can have one custom domain, and a domain name can belong to only one BabySea account globally.
 
-## Access
+### Access
 
 | Role            | Can view | Can add | Can verify | Can remove |
 | --------------- | :------: | :-----: | :--------: | :--------: |
@@ -25,17 +29,17 @@ Only the `custom` domain type is supported. Each account can have one custom dom
 | `owner`         |   Yes    |   Yes   |    Yes     |    Yes     |
 | `member`        |   Yes    |   No    |     No     |     No     |
 
-## Add a custom domain
+### Add a custom domain
 
 <Steps>
-  <Step title="Open Domains">
-    From the dashboard, open **Domains** for an Enterprise account.
+  <Step title="Open Infrastructure">
+    From the dashboard, open **Infrastructure** → **Domains** for an Enterprise account.
   </Step>
   <Step title="Enter a hostname">
     Use a fully qualified lowercase hostname, such as `api.example.com`.
   </Step>
   <Step title="Create the DNS record">
-    Add the CNAME target shown in the dashboard at your DNS provider.
+    Add the CNAME target shown in the dashboard at the DNS provider.
   </Step>
   <Step title="Verify">
     Click **Verify** after DNS propagates. BabySea checks the domain and marks
@@ -43,7 +47,7 @@ Only the `custom` domain type is supported. Each account can have one custom dom
   </Step>
 </Steps>
 
-## Statuses
+### Statuses
 
 | Status     | Meaning                                            |
 | ---------- | -------------------------------------------------- |
@@ -52,18 +56,18 @@ Only the `custom` domain type is supported. Each account can have one custom dom
 | `failed`   | Provisioning or verification failed.               |
 | `removing` | Domain removal is in progress.                     |
 
-## DNS requirements
+### DNS requirements
 
-- Use CNAME DNS, not A or AAAA records.
-- Keep the hostname lowercase.
-- Do not use a hostname already connected to another BabySea account.
-- DNS propagation can take time depending on your provider.
+- CNAME records only — not A or AAAA.
+- Hostname must be lowercase.
+- Hostname cannot be connected to another BabySea account.
+- DNS propagation time depends on the provider.
 
-## Subscription changes
+### Subscription changes
 
 Custom domains require an active Enterprise subscription. If the account is no longer eligible, the custom domain can be removed or disabled.
 
-## Default endpoint
+### Default endpoints
 
 All accounts can use the default regional endpoints:
 
@@ -72,3 +76,23 @@ All accounts can use the default regional endpoints:
 | `us`         | `https://api.us.babysea.ai/v1` |
 | `eu`         | `https://api.eu.babysea.ai/v1` |
 | `jp`         | `https://api.jp.babysea.ai/v1` |
+
+---
+
+## BYOK (Bring your own key)
+
+BYOK allows accounts to use their own inference provider API keys instead of BabySea-managed provider credentials. When a BYOK key is configured for a provider, generation requests routed to that provider authenticate with the account-provided key.
+
+<Note>
+  BYOK is an Enterprise feature. Availability and supported providers may vary by plan and region.
+</Note>
+
+---
+
+## BYOS (Bring your own storage)
+
+BYOS allows accounts to route generated output files to their own storage bucket instead of BabySea-managed temporary storage. When BYOS is configured, output files are uploaded directly to the account-provided storage destination.
+
+<Note>
+  BYOS is an Enterprise feature. Availability and supported storage providers may vary by plan and region.
+</Note>

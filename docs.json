@@ -12,15 +12,6 @@
     "global": {
       "anchors": [
         {
-          "anchor": "Templates",
-          "icon": "cube",
-          "color": {
-            "light": "#52a9ff",
-            "dark": "#1a5fb4"
-          },
-          "href": "https://babysea.ai/templates"
-        },
-        {
           "anchor": "API references",
           "icon": "file-code",
           "color": {
@@ -59,12 +50,11 @@
               "setup/generations",
               "setup/sdk",
               "setup/webhooks",
-              "setup/errors",
               "setup/notifications"
             ]
           },
           {
-            "group": "Dashboard",
+            "group": "Workspace",
             "icon": "chart-column",
             "pages": [
               "dashboard/metrics",
@@ -72,13 +62,17 @@
               "dashboard/webhook",
               "dashboard/logs",
               "dashboard/credits",
-              "dashboard/playground",
-              "dashboard/models",
-              "dashboard/domains",
+              "dashboard/infrastructure",
+              "dashboard/models"
+            ]
+          },
+          {
+            "group": "Account",
+            "icon": "users",
+            "pages": [
               "dashboard/settings",
               "dashboard/members",
               "dashboard/billing",
-              "dashboard/my-profile",
               "dashboard/activity"
             ]
           },
@@ -86,6 +80,17 @@
             "group": "Updates",
             "icon": "megaphone",
             "pages": ["changelog"]
+          }
+        ]
+      },
+      {
+        "tab": "Errors",
+        "icon": "triangle-exclamation",
+        "groups": [
+          {
+            "group": "Error reference",
+            "icon": "bug",
+            "pages": ["setup/errors"]
           }
         ]
       }
@@ -127,33 +132,16 @@
         "header": "GET STARTED",
         "items": [
           {
-            "label": "Templates",
-            "href": "https://babysea.ai/templates"
-          },
-          {
             "label": "API references",
             "href": "https://babysea.ai/api-references"
           },
           {
             "label": "Playground",
             "href": "https://us.babysea.ai/playground"
-          }
-        ]
-      },
-      {
-        "header": "RESOURCES",
-        "items": [
-          {
-            "label": "FAQ",
-            "href": "https://babysea.ai/faq"
           },
           {
-            "label": "Pricing plan",
-            "href": "https://babysea.ai/pricing-plan"
-          },
-          {
-            "label": "Model pricing",
-            "href": "https://babysea.ai/model-pricing"
+            "label": "Templates",
+            "href": "https://babysea.ai/templates"
           },
           {
             "label": "Demo",
@@ -162,11 +150,36 @@
         ]
       },
       {
-        "header": "LEARN",
+        "header": "RESOURCES",
         "items": [
           {
             "label": "Docs",
             "href": "https://docs.babysea.ai"
+          },
+          {
+            "label": "Pricing",
+            "href": "https://babysea.ai/pricing"
+          },
+          {
+            "label": "Model pricing",
+            "href": "https://babysea.ai/model-pricing"
+          },
+          {
+            "label": "FAQ",
+            "href": "https://babysea.ai/faq"
+          },
+          {
+            "label": "Support",
+            "href": "https://babysea.ai/support"
+          }
+        ]
+      },
+      {
+        "header": "COMPANY",
+        "items": [
+          {
+            "label": "About",
+            "href": "https://babysea.ai/about"
           },
           {
             "label": "Blog",
@@ -183,16 +196,8 @@
         ]
       },
       {
-        "header": "COMPANY",
+        "header": "LEGAL",
         "items": [
-          {
-            "label": "About us",
-            "href": "https://babysea.ai/about"
-          },
-          {
-            "label": "The team",
-            "href": "https://babysea.ai/team"
-          },
           {
             "label": "Terms of use",
             "href": "https://babysea.ai/terms-of-use"
@@ -202,8 +207,16 @@
             "href": "https://babysea.ai/privacy-policy"
           },
           {
-            "label": "Support",
-            "href": "https://babysea.ai/support"
+            "label": "DPA",
+            "href": "https://babysea.ai/data-processing-agreement"
+          },
+          {
+            "label": "AI principles",
+            "href": "https://babysea.ai/ai-principles"
+          },
+          {
+            "label": "Security",
+            "href": "https://babysea.ai/security"
           }
         ]
       }
@@ -219,7 +232,7 @@
   "appearance": {
     "default": "system"
   },
-  "description": "Official BabySea documentation for the regional API, TypeScript SDK, webhooks, dashboard, billing, and changelog.",
+  "description": "Regional API, TypeScript SDK, webhooks, dashboard, billing, and error reference",
   "styling": {
     "eyebrows": "section",
     "latex": true

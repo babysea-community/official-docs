@@ -2,16 +2,23 @@
 
 Official documentation for [BabySea](https://babysea.ai), the execution control plane for generative media.
 
-BabySea provides one API for image and video workloads across inference providers, with routing, failover, execution state, billing, and observability.
+One API for image and video workloads across inference providers, with routing, failover, execution state, billing, and observability.
 
 ## Links
 
-- Documentation: [docs.babysea.ai](https://docs.babysea.ai)
-- Website: [babysea.ai](https://babysea.ai)
-- Dashboard: [us.babysea.ai](https://us.babysea.ai/home)
-- Playground: [us.babysea.ai/playground](https://us.babysea.ai/playground)
-- Status: [status.babysea.ai](https://status.babysea.ai)
-- Support: [babysea.ai/support](https://babysea.ai/support)
+| Resource | US | EU | JP |
+|---|---|---|---|
+| Dashboard | [us.babysea.ai](https://us.babysea.ai/home) | [eu.babysea.ai](https://eu.babysea.ai/home) | [jp.babysea.ai](https://jp.babysea.ai/home) |
+| Playground | [us.babysea.ai/playground](https://us.babysea.ai/playground) | [eu.babysea.ai/playground](https://eu.babysea.ai/playground) | [jp.babysea.ai/playground](https://jp.babysea.ai/playground) |
+| API | `api.us.babysea.ai` | `api.eu.babysea.ai` | `api.jp.babysea.ai` |
+
+| Resource | Link |
+|---|---|
+| Documentation | [docs.babysea.ai](https://docs.babysea.ai) |
+| Website | [babysea.ai](https://babysea.ai) |
+| Status | [status.babysea.ai](https://status.babysea.ai) |
+| Trust center | [trust.babysea.ai](https://trust.babysea.ai) |
+| Support | [babysea.ai/support](https://babysea.ai/support) |
 
 ## What is included
 
@@ -35,8 +42,8 @@ When editing docs:
 
 ## Open source
 
-BabySea also publishes production-derived infrastructure patterns under the [babysea-community GitHub organization](https://github.com/babysea-community).
+BabySea also publishes production-derived infrastructure patterns under the [Babysea Community](https://github.com/babysea-community).
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+[MIT License](LICENSE).
