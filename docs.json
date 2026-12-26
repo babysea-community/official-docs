@@ -37,41 +37,35 @@
         "icon": "book-open",
         "groups": [
           {
-            "group": "Introduction",
-            "icon": "house",
-            "pages": ["index"]
-          },
-          {
-            "group": "Get started",
+            "group": "Quickstart",
             "icon": "rocket",
             "pages": [
-              "setup/api",
-              "setup/generations",
-              "setup/sdk",
-              "setup/webhooks"
+              "index",
+              "api",
+              "generations"
             ]
           },
           {
             "group": "Workspace",
             "icon": "chart-column",
             "pages": [
-              "dashboard/metrics",
-              "dashboard/api-keys",
-              "dashboard/webhook",
-              "dashboard/logs",
-              "dashboard/credits",
-              "dashboard/infrastructure",
-              "dashboard/models"
+              "workspace/metrics",
+              "workspace/api-keys",
+              "workspace/webhook",
+              "workspace/logs",
+              "workspace/credits",
+              "workspace/infrastructure",
+              "workspace/models"
             ]
           },
           {
             "group": "Account",
             "icon": "users",
             "pages": [
-              "dashboard/settings",
-              "dashboard/members",
-              "dashboard/billing",
-              "dashboard/activity"
+              "account/settings",
+              "account/members",
+              "account/billing",
+              "account/activity"
             ]
           },
           {
@@ -82,13 +76,35 @@
         ]
       },
       {
+        "tab": "SDK",
+        "icon": "code",
+        "groups": [
+          {
+            "group": "TypeScript SDK",
+            "icon": "code",
+            "pages": ["sdk"]
+          }
+        ]
+      },
+      {
+        "tab": "Webhooks",
+        "icon": "bolt",
+        "groups": [
+          {
+            "group": "Webhook reference",
+            "icon": "bolt",
+            "pages": ["webhooks"]
+          }
+        ]
+      },
+      {
         "tab": "Errors",
         "icon": "triangle-exclamation",
         "groups": [
           {
             "group": "Error reference",
-            "icon": "bug",
-            "pages": ["setup/errors"]
+            "icon": "triangle-exclamation",
+            "pages": ["errors"]
           }
         ]
       }

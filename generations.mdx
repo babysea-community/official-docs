@@ -15,11 +15,11 @@ Generations are asynchronous image or video workloads submitted through the regi
 | `failed`     | The generation failed. Inspect `generation_error_code` and `generation_error`. |   Yes    |
 | `canceled`   | The generation was canceled before completion.                                 |   Yes    |
 
-Use [webhooks](/setup/webhooks) for production completion handling. Polling is useful for CLIs, tests, and low-throughput workflows.
+Use [webhooks](/webhooks) for production completion handling. Polling is useful for CLIs, tests, and low-throughput workflows.
 
 ## Create a generation
 
-Image and video generations use separate routes. Use the [API references](https://babysea.ai/api-references), the [models](/dashboard/models) page, or `GET /v1/library/models` to inspect supported fields for each `model_identifier`.
+Image and video generations use separate routes. Use the [API references](https://babysea.ai/api-references), the [models](/workspace/models) page, or `GET /v1/library/models` to inspect supported fields for each `model_identifier`.
 
 | Type  | Route                                        | Required body signal                                                  |
 | ----- | -------------------------------------------- | --------------------------------------------------------------------- |
@@ -67,7 +67,7 @@ Send an `Idempotency-Key` header on generation create requests when retries can 
 | Same key with a different body                          | BabySea returns `BSE2015` with HTTP `409`.                                       |
 | Same key while the original request is still processing | BabySea returns `BSE2016` with HTTP `409`.                                       |
 
-See [Idempotency](/setup/api#idempotency) for the replay window and full contract.
+See [Idempotency](/api#idempotency) for the replay window and full contract.
 
 ## Provider order
 
@@ -142,7 +142,7 @@ Cancel requests can return:
 | `BSE2012` | The generation already completed, failed, or was canceled. |
 | `BSE2013` | The cancel window has expired.                             |
 
-Eligible cancellations refund reserved credits. See [Errors](/setup/errors#input-validation) for the current cancel window.
+Eligible cancellations refund reserved credits. See [Errors](/errors#input-validation) for the current cancel window.
 
 ## Delete a generation
 
@@ -166,4 +166,4 @@ curl -X DELETE https://api.us.babysea.ai/v1/content/550e8400-e29b-41d4-a716-4466
 }
 ```
 
-Deletion is irreversible. Output file and generation record retention windows are listed in [billing](/dashboard/billing#retention-by-plan).
+Deletion is irreversible. Output file and generation record retention windows are listed in [billing](/account/billing#retention-by-plan).

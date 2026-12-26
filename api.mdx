@@ -9,11 +9,11 @@ BabySea exposes a regional `/v1` API for image and video generation. App-level r
   <Card
     title="Generations"
     icon="wand-magic-sparkles"
-    href="/setup/generations"
+    href="/generations"
   >
     Create, track, cancel, delete, and list generation records.
   </Card>
-  <Card title="Webhooks" icon="link" href="/setup/webhooks">
+  <Card title="Webhooks" icon="link" href="/webhooks">
     Receive signed generation and credit events.
   </Card>
   <Card
@@ -60,7 +60,7 @@ Keys start with `bye_`. The full key is shown once when you create or rotate it.
 | POST   | `/v1/generate/image/{model_identifier}`         | `generation:write`  | Start an image generation.                                                                                             |
 | POST   | `/v1/generate/video/{model_identifier}`         | `generation:write`  | Start a video generation.                                                                                              |
 | GET    | `/v1/content/{generation_id}`                   | `generation:read`   | Retrieve one generation record.                                                                                        |
-| GET    | `/v1/content/list`                              | `generation:read`   | List generation records. See [generations](/setup/generations#list-generations) for pagination defaults.               |
+| GET    | `/v1/content/list`                              | `generation:read`   | List generation records. See [generations](/generations#list-generations) for pagination defaults.               |
 | DELETE | `/v1/content/{generation_id}`                   | `generation:delete` | Delete a generation and stored output files.                                                                           |
 | POST   | `/v1/content/generation/cancel/{generation_id}` | `generation:delete` | Cancel an in-flight generation when it is still cancelable.                                                            |
 | GET    | `/v1/health/inference/providers`                | `health:read`       | Inference provider availability.                                                                                       |
@@ -72,7 +72,7 @@ Keys start with `bye_`. The full key is shown once when you create or rotate it.
 
 ## Generation request fields
 
-Every model has a strict schema. Use `/v1/library/models`, the [playground](/dashboard/playground), or the [API references](https://babysea.ai/api-references) to inspect allowed values for a model.
+Every model has a strict schema. Use `/v1/library/models`, the [playground](/workspace/playground), or the [API references](https://babysea.ai/api-references) to inspect allowed values for a model.
 
 | Field                                | Type     | Notes                                                                                          |
 | ------------------------------------ | -------- | ---------------------------------------------------------------------------------------------- |
@@ -123,7 +123,7 @@ Structured `BSE` errors use this envelope:
 }
 ```
 
-See [errors](/setup/errors) for the full code list.
+See [errors](/errors) for the full code list.
 
 ## Rate limits
 

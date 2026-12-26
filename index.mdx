@@ -6,23 +6,23 @@ description: 'One regional API and one response schema for image and video gener
 BabySea is the execution control plane for generative media. Send one normalized request, run it across inference providers, and receive one consistent response shape.
 
 <CardGroup cols={3}>
-  <Card icon="server" href="/setup/api" title="API basics">
+  <Card icon="server" href="/api" title="API basics">
     Regional base URLs, authentication, endpoints, envelopes, and rate limits.
   </Card>
   <Card
     icon="wand-magic-sparkles"
-    href="/setup/generations"
+    href="/generations"
     title="Generations"
   >
     Image and video generation lifecycle — creation, tracking, and management.
   </Card>
-  <Card icon="code" href="/setup/sdk" title="TypeScript SDK">
+  <Card icon="code" href="/sdk" title="TypeScript SDK">
     Official client with retries, typed responses, and webhook verification.
   </Card>
-  <Card icon="link" href="/setup/webhooks" title="Webhooks">
+  <Card icon="link" href="/webhooks" title="Webhooks">
     Signed generation and credit events delivered to registered endpoints.
   </Card>
-  <Card icon="terminal" href="/dashboard/playground" title="Playground">
+  <Card icon="terminal" href="/workspace/playground" title="Playground">
     Test models in the browser without writing setup code.
   </Card>
   <Card
@@ -205,8 +205,8 @@ console.log(
 
 - Use a `Generate Only` key for generation workers.
 - Add an IP allowlist when requests come from fixed infrastructure.
-- Use [idempotency](/setup/api#idempotency) for queue retries and user-triggered retries.
-- Register a [webhook endpoint](/setup/webhooks) instead of polling in hot paths.
-- Review the [generation lifecycle](/setup/generations) before adding cancel or delete controls.
-- Use [errors](/setup/errors) to distinguish retryable provider errors from request issues.
-- Monitor [logs](/dashboard/logs), [credits](/dashboard/credits), and [activity](/dashboard/activity) after launch.
+- Use [idempotency](/api#idempotency) for queue retries and user-triggered retries.
+- Register a [webhook endpoint](/webhooks) instead of polling in hot paths.
+- Review the [generation lifecycle](/generations) before adding cancel or delete controls.
+- Use [errors](/errors) to distinguish retryable provider errors from request issues.
+- Monitor [logs](/workspace/logs), [credits](/workspace/credits), and [activity](/account/activity) after launch.
