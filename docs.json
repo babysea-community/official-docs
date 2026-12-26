@@ -33,16 +33,17 @@
     },
     "tabs": [
       {
-        "tab": "Documentation",
+        "tab": "Guide",
         "icon": "book-open",
         "groups": [
           {
-            "group": "Quickstart",
+            "group": "Get started",
             "icon": "rocket",
             "pages": [
               "index",
               "api",
-              "generations"
+              "generations",
+              "playground"
             ]
           },
           {
@@ -67,11 +68,6 @@
               "account/billing",
               "account/activity"
             ]
-          },
-          {
-            "group": "Updates",
-            "icon": "megaphone",
-            "pages": ["changelog"]
           }
         ]
       },
@@ -105,6 +101,17 @@
             "group": "Error reference",
             "icon": "triangle-exclamation",
             "pages": ["errors"]
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "icon": "megaphone",
+        "groups": [
+          {
+            "group": "Updates",
+            "icon": "megaphone",
+            "pages": ["changelog"]
           }
         ]
       }
