@@ -1,6 +1,6 @@
 ---
 title: 'API'
-description: 'Use regional base URLs, authentication, endpoints, response envelopes, rate limits, and idempotency.'
+description: 'Regional base URLs, authentication, endpoints, response envelopes, rate limits, and idempotency'
 ---
 
 BabySea exposes a regional `/v1` API for image and video generation. App-level responses use one envelope and one error format across inference providers.
@@ -17,9 +17,9 @@ BabySea exposes a regional `/v1` API for image and video generation. App-level r
     Receive signed generation and credit events.
   </Card>
   <Card
-    title="Model schema reference"
+    title="API references"
     icon="file-code"
-    href="https://babysea.ai/model-schema"
+    href="https://babysea.ai/api-references"
   >
     Browse model identifiers, supported fields, pricing, and request examples.
   </Card>
@@ -72,7 +72,7 @@ Keys start with `bye_`. The full key is shown once when you create or rotate it.
 
 ## Generation request fields
 
-Every model has a strict schema. Use `/v1/library/models`, the [playground](/dashboard/playground), or the model schema reference to inspect allowed values for a model.
+Every model has a strict schema. Use `/v1/library/models`, the [playground](/dashboard/playground), or the [API references](https://babysea.ai/api-references) to inspect allowed values for a model.
 
 | Field                                | Type     | Notes                                                                                          |
 | ------------------------------------ | -------- | ---------------------------------------------------------------------------------------------- |

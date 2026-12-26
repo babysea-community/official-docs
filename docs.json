@@ -3,9 +3,9 @@
   "theme": "aspen",
   "name": "BabySea Docs",
   "colors": {
-    "primary": "#48d1cc",
-    "light": "#0c9b97",
-    "dark": "#0c9b97"
+    "primary": "#52a9ff",
+    "light": "#1a5fb4",
+    "dark": "#52a9ff"
   },
   "favicon": "/static/favicon.ico",
   "navigation": {
@@ -15,26 +15,26 @@
           "anchor": "Templates",
           "icon": "cube",
           "color": {
-            "light": "#0c9b97",
-            "dark": "#0c9b97"
+            "light": "#1a5fb4",
+            "dark": "#52a9ff"
           },
           "href": "https://babysea.ai/templates"
         },
         {
-          "anchor": "Model schema",
+          "anchor": "API references",
           "icon": "file-code",
           "color": {
-            "light": "#0c9b97",
-            "dark": "#0c9b97"
+            "light": "#1a5fb4",
+            "dark": "#52a9ff"
           },
-          "href": "https://babysea.ai/model-schema"
+          "href": "https://babysea.ai/api-references"
         },
         {
           "anchor": "Playground",
           "icon": "play",
           "color": {
-            "light": "#0c9b97",
-            "dark": "#0c9b97"
+            "light": "#1a5fb4",
+            "dark": "#52a9ff"
           },
           "href": "https://us.babysea.ai/playground"
         }
@@ -131,8 +131,8 @@
             "href": "https://babysea.ai/templates"
           },
           {
-            "label": "Model schema",
-            "href": "https://babysea.ai/model-schema"
+            "label": "API references",
+            "href": "https://babysea.ai/api-references"
           },
           {
             "label": "Playground",

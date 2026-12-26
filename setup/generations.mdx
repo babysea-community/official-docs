@@ -1,6 +1,6 @@
 ---
 title: 'Generations'
-description: 'Create, track, cancel, delete, and list image and video generations.'
+description: 'Image and video generation lifecycle — creation, tracking, cancellation, deletion, and listing'
 ---
 
 Generations are asynchronous image or video workloads submitted through the regional `/v1` API. This page covers lifecycle fields, retry safety, and content management routes.
@@ -19,7 +19,7 @@ Use [webhooks](/setup/webhooks) for production completion handling. Polling is u
 
 ## Create a generation
 
-Image and video generations use separate routes. Use the model schema reference, the [models](/dashboard/models) page, or `GET /v1/library/models` to inspect supported fields for each `model_identifier`.
+Image and video generations use separate routes. Use the [API references](https://babysea.ai/api-references), the [models](/dashboard/models) page, or `GET /v1/library/models` to inspect supported fields for each `model_identifier`.
 
 | Type  | Route                                        | Required body signal                                                  |
 | ----- | -------------------------------------------- | --------------------------------------------------------------------- |

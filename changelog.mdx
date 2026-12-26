@@ -1,6 +1,6 @@
 ---
 title: 'Changelog'
-description: 'Product updates, new capabilities, and platform improvements.'
+description: 'Product updates, new capabilities, and platform changes'
 ---
 
 This changelog records customer-facing changes to the BabySea API, SDK, dashboard, models, and inference provider support.
@@ -39,7 +39,7 @@ API key usage logging across all v1 routes is now awaited with explicit error ha
 
 > May 12, 2026
 
-The browser playground now supports the full generation workflow end-to-end. Select any image or video model from the catalog, build a request using the schema-aware input panel, and send it directly against the US, EU, or JP API with your API key.
+The browser playground now supports the full generation workflow. Select any image or video model from the catalog, build a request using the schema-aware input panel, and send it directly against the US, EU, or JP API.
 
 The playground includes a model schema viewer, per-field validation, cURL export for every request, and a response panel with syntax-highlighted JSON. While a generation is in-flight, a live loading timeline shows the active provider, elapsed time, and failover steps as they happen, backed by Supabase Realtime for instant DB-driven status updates rather than client-side simulation.
 
@@ -55,7 +55,7 @@ Content management operations: retrieve, cancel, and delete, are available in a 
 
 The platform now runs a regional event pipeline across US, EU, and JP. Generation events flow through a transactional outbox into a multi-region Kafka cluster and are ingested into a streaming analytics layer. This powers the predictive routing above and improves the accuracy of provider health signals used for failover.
 
-These changes are fully transparent, no API or SDK changes are required. `fastest` behavior improves automatically.
+These changes are transparent — no API or SDK changes required. `fastest` behavior improves automatically.
 
 ---
 
@@ -109,7 +109,7 @@ Use [metrics](/dashboard/metrics), [logs](/dashboard/logs), [credits](/dashboard
 
 > April 17, 2026
 
-Alibaba Cloud is now available as an inference provider. You can select it with `generation_provider_order` when the chosen model supports it.
+Alibaba Cloud is now available as an inference provider. Select it with `generation_provider_order` when the chosen model supports it.
 
 ---
 
@@ -122,11 +122,11 @@ OpenAI and Runway are now available as inference providers. The update also adde
 Models added:
 
 - openai/gpt-image-1.5
-- runway/gen4-aleph
-- runway/gen4-image
-- runway/gen4-image-turbo
-- runway/gen4-turbo
-- runway/gen4.5
+- runway/gen-4-aleph
+- runway/gen-4-image
+- runway/gen-4-image-turbo
+- runway/gen-4-turbo
+- runway/gen-4.5
 
 ---
 
