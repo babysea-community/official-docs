@@ -1,0 +1,57 @@
+---
+title: 'MCP'
+description: 'Connect AI agents to BabySea with 17 tools for image and video generation'
+---
+
+BabySea serves a [Model Context Protocol](https://modelcontextprotocol.io/) server at `/api/mcp`. Agents discover 17 tools mapped to the v1 API - generate images, generate videos, estimate costs, manage content, and check health across 3 regions.
+
+<CardGroup cols={2}>
+  <Card icon="plug" href="/mcp/connect" title="Connect">
+    Add the MCP server to your agent or IDE.
+  </Card>
+  <Card icon="wrench" href="/mcp/tools" title="Tools">
+    Browse all 17 available tools.
+  </Card>
+</CardGroup>
+
+## How it works
+
+```
+Agent (Claude, Cursor, Windsurf, Copilot)
+  │
+  ▼
+POST https://babysea.ai/api/mcp
+  │  Authorization: Bearer <BABYSEA_API_KEY>
+  │  JSON-RPC tool calls
+  │
+  ▼
+BabySea MCP Server (mcp-handler v2, Streamable HTTP)
+  │
+  ▼
+BabySea v1 API (US / EU / JP)
+  │
+  ▼
+99 models · 14 AI labs · 8 inference providers
+```
+
+The MCP server authenticates with your BabySea API key and forwards tool calls to the regional v1 API. Each tool accepts an optional `region` parameter (`us`, `eu`, `jp`) - defaults to `us`.
+
+## Regional endpoints
+
+| Region | MCP Server | API |
+|--------|-----------|-----|
+| US | `https://babysea.ai/api/mcp` | `https://api.us.babysea.ai` |
+| EU | `https://babysea.ai/api/mcp` | `https://api.eu.babysea.ai` |
+| JP | `https://babysea.ai/api/mcp` | `https://api.jp.babysea.ai` |
+
+One MCP endpoint serves all regions. Pass `region` in tool calls to route to a specific regional API.
+
+## Authentication
+
+The MCP server reads your API key from the `Authorization` header:
+
+```
+Authorization: Bearer <BABYSEA_API_KEY>
+```
+
+Create an API key in the [dashboard](https://us.babysea.ai/home) with the scopes your agent needs. See [API keys](/workspace/api-keys) for scope details.

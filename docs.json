@@ -83,6 +83,21 @@
         ]
       },
       {
+        "tab": "MCP",
+        "icon": "plug",
+        "groups": [
+          {
+            "group": "MCP server",
+            "icon": "plug",
+            "pages": [
+              "mcp/index",
+              "mcp/connect",
+              "mcp/tools"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "Webhooks",
         "icon": "bolt",
         "groups": [
@@ -152,6 +167,10 @@
       {
         "header": "GET STARTED",
         "items": [
+          {
+            "label": "MCP",
+            "href": "https://docs.babysea.ai/mcp"
+          },
           {
             "label": "API references",
             "href": "https://babysea.ai/api-references"

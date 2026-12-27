@@ -1,0 +1,140 @@
+---
+title: 'Connect'
+description: 'Add the BabySea MCP server to Claude, Cursor, Windsurf, VS Code, or any MCP client'
+---
+
+Connect your agent or IDE to `https://babysea.ai/api/mcp` with your API key. The server uses Streamable HTTP - no SSE, no Redis, no session state.
+
+## Claude Code
+
+```bash
+claude mcp add --transport http babysea https://babysea.ai/api/mcp \
+  --header "Authorization: Bearer BABYSEA_API_KEY"
+```
+
+Verify the connection:
+
+```bash
+claude mcp list
+```
+
+Then ask Claude to use a tool:
+
+```
+Use the list_models tool to show available image models.
+```
+
+## Cursor
+
+Add to `.cursor/mcp.json` in your project root:
+
+```json
+{
+  "mcpServers": {
+    "babysea": {
+      "url": "https://babysea.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <BABYSEA_API_KEY>"
+      }
+    }
+  }
+}
+```
+
+## Windsurf
+
+Add to `mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "babysea": {
+      "serverUrl": "https://babysea.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <BABYSEA_API_KEY>"
+      }
+    }
+  }
+}
+```
+
+## VS Code Copilot
+
+Add to `.vscode/settings.json`:
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "babysea": {
+        "type": "http",
+        "url": "https://babysea.ai/api/mcp",
+        "headers": {
+          "Authorization": "Bearer <BABYSEA_API_KEY>"
+        }
+      }
+    }
+  }
+}
+```
+
+## AI SDK
+
+Connect from a Node.js or Edge application:
+
+```typescript
+import { createMCPClient } from '@ai-sdk/mcp';
+import { generateText, isStepCount } from 'ai';
+
+const client = await createMCPClient({
+  transport: {
+    type: 'http',
+    url: 'https://babysea.ai/api/mcp',
+    headers: { Authorization: `Bearer ${process.env.BABYSEA_API_KEY}` },
+  },
+});
+
+try {
+  const { text } = await generateText({
+    model: 'anthropic/claude-opus-5',
+    tools: await client.tools(),
+    prompt: 'Generate an image of a baby seal in the Arctic using BabySea.',
+    stopWhen: isStepCount(5),
+  });
+
+  console.log(text);
+} finally {
+  await client.close();
+}
+```
+
+## MCP Inspector
+
+Test tools locally without an agent:
+
+```bash
+npx @modelcontextprotocol/inspector@latest --cli https://babysea.ai/api/mcp \
+  --transport http \
+  --header "Authorization: Bearer BABYSEA_API_KEY" \
+  --method tools/list
+```
+
+Call a specific tool:
+
+```bash
+npx @modelcontextprotocol/inspector@latest --cli https://babysea.ai/api/mcp \
+  --transport http \
+  --header "Authorization: Bearer BABYSEA_API_KEY" \
+  --method tools/call \
+  --tool-name get_status \
+  --tool-arg region=us
+```
+
+## Troubleshooting
+
+| Problem | Check |
+|---------|-------|
+| `401 Unauthorized` | Verify your API key is valid and has the required scopes |
+| Tool not found | Run `tools/list` to see available tools |
+| Region error | Pass `region` as `us`, `eu`, or `jp` (default: `us`) |
+| Timeout | Increase your client's timeout - generation can take 30-120 seconds |

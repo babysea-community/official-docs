@@ -1,0 +1,152 @@
+---
+title: 'Tools'
+description: 'All 17 MCP tools mapped to the BabySea v1 API'
+---
+
+The BabySea MCP server exposes 17 tools organized by API section. Every tool accepts an optional `region` parameter (`us`, `eu`, `jp`) - defaults to `us`.
+
+## Generation
+
+| Tool | Description |
+|------|-------------|
+| `generate_image` | Generate an image. Returns a generation ID. |
+| `generate_video` | Generate a video. Returns a generation ID. |
+
+### generate_image
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `model` | string | Yes | Model identifier, e.g. `bfl/flux-3-image` |
+| `generation_prompt` | string | Yes | Text prompt |
+| `generation_ratio` | string | No | Aspect ratio: `1:1`, `16:9`, `9:16` |
+| `generation_output_format` | string | No | `png`, `jpg`, `webp`, `svg` (default: `png`) |
+| `generation_input_file` | string | No | Input image URL for image-to-image |
+| `generation_provider_order` | string | No | `fastest` or explicit: `replicate, fal` |
+| `region` | string | No | `us`, `eu`, `jp` (default: `us`) |
+
+### generate_video
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `model` | string | Yes | Model identifier, e.g. `google/veo-3.1` |
+| `generation_prompt` | string | Yes | Text prompt |
+| `generation_ratio` | string | No | Aspect ratio |
+| `generation_output_format` | string | No | `mp4` (default: `mp4`) |
+| `generation_duration` | number | No | Duration in seconds |
+| `generation_resolution` | string | No | `480p`, `720p`, `1080p` |
+| `generation_generate_audio` | boolean | No | Generate audio |
+| `generation_input_file` | string | No | Input image/video URL |
+| `generation_provider_order` | string | No | `fastest` or explicit |
+| `region` | string | No | `us`, `eu`, `jp` (default: `us`) |
+
+## Content
+
+| Tool | Description |
+|------|-------------|
+| `get_content` | Get a generation's status and output URL. |
+| `list_content` | List recent generations with pagination. |
+| `cancel_generation` | Cancel an in-progress generation. |
+| `delete_content` | Delete a generation and its output files. |
+
+### get_content
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `generation_id` | string | Yes | Generation ID |
+| `region` | string | No | `us`, `eu`, `jp` |
+
+Returns status (`pending`, `processing`, `completed`, `failed`, `canceled`) and `output_url` when completed.
+
+### list_content
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `limit` | number | No | Results per page (default: 20) |
+| `offset` | number | No | Pagination offset |
+| `region` | string | No | `us`, `eu`, `jp` |
+
+### cancel_generation
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `generation_id` | string | Yes | Generation ID |
+| `region` | string | No | `us`, `eu`, `jp` |
+
+### delete_content
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `generation_id` | string | Yes | Generation ID |
+| `region` | string | No | `us`, `eu`, `jp` |
+
+## Utilities
+
+| Tool | Description |
+|------|-------------|
+| `estimate_cost` | Preview credit cost before generating. |
+| `get_status` | Verify API key and connectivity. |
+| `get_usage` | Get usage analytics. |
+
+### estimate_cost
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `model` | string | Yes | Model identifier |
+| `generation_ratio` | string | No | Aspect ratio |
+| `generation_duration` | number | No | Video duration in seconds |
+| `generation_resolution` | string | No | `480p`, `720p`, `1080p` |
+| `generation_generate_audio` | boolean | No | Audio toggle |
+| `region` | string | No | `us`, `eu`, `jp` |
+
+### get_status
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `region` | string | No | `us`, `eu`, `jp` |
+
+### get_usage
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `days` | number | No | Number of days |
+| `region` | string | No | `us`, `eu`, `jp` |
+
+## Library
+
+| Tool | Description |
+|------|-------------|
+| `list_models` | List all 99 models with capabilities and pricing. |
+| `list_providers` | List all 8 inference providers. |
+
+Both accept only `region` (optional).
+
+## Health
+
+| Tool | Description |
+|------|-------------|
+| `health_providers` | Real-time provider health. |
+| `health_models` | Real-time model health. |
+| `health_storage` | Storage health and latency. |
+| `health_cache` | Cache health and latency. |
+
+All accept only `region` (optional).
+
+## User
+
+| Tool | Description |
+|------|-------------|
+| `get_user_account` | Account details. |
+| `get_user_billing` | Credit balance and subscription. |
+
+Both accept only `region` (optional).
+
+## Required scopes
+
+| Tools | Required scope |
+|-------|---------------|
+| `generate_image`, `generate_video` | `generation:write` |
+| `get_content`, `list_content` | `generation:read` |
+| `cancel_generation`, `delete_content` | `generation:delete` |
+| `estimate_cost`, `list_models`, `list_providers` | `library:read` |
+| `health_*` | `health:read` |
+| `get_status`, `get_usage`, `get_user_account`, `get_user_billing` | `account:read` |
