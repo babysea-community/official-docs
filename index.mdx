@@ -9,11 +9,7 @@ BabySea is the execution control plane for generative media. Send one normalized
   <Card icon="server" href="/api" title="API basics">
     Regional base URLs, authentication, endpoints, envelopes, and rate limits.
   </Card>
-  <Card
-    icon="wand-magic-sparkles"
-    href="/generations"
-    title="Generations"
-  >
+  <Card icon="wand-magic-sparkles" href="/generations" title="Generations">
     Image and video generation lifecycle - creation, tracking, and management.
   </Card>
   <Card icon="code" href="/sdk" title="TypeScript SDK">
@@ -36,13 +32,13 @@ BabySea is the execution control plane for generative media. Send one normalized
 
 ## What BabySea provides
 
-| Capability         | What it means                                                                                                                                                    |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unified schema     | Common fields such as `generation_prompt`, `generation_ratio`, `generation_input_file`, and `generation_provider_order` work across supported models.            |
-| Provider routing   | Requests use `generation_provider_order` for the selected model. Failed inference providers can be skipped and retried through the chain.                        |
-| Standard responses | Success responses include `status`, `request_id`, `message`, `timestamp`, and `data`. Error responses include `status`, `request_id`, and `error`.               |
-| Credit accounting  | One credit equals $1 USD. Credits are reserved before generation, charged on success, and refunded on failure or eligible cancellation.                          |
-| Operational tools  | Metrics, playground, models, API keys, webhooks, logs, credits, infrastructure, members, settings, billing, and activity are managed from the dashboard.         |
+| Capability         | What it means                                                                                                                                            |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unified schema     | Common fields such as `generation_prompt`, `generation_ratio`, `generation_input_file`, and `generation_provider_order` work across supported models.    |
+| Provider routing   | Requests use `generation_provider_order` for the selected model. Failed inference providers can be skipped and retried through the chain.                |
+| Standard responses | Success responses include `status`, `request_id`, `message`, `timestamp`, and `data`. Error responses include `status`, `request_id`, and `error`.       |
+| Credit accounting  | One credit equals $1 USD. Credits are reserved before generation, charged on success, and refunded on failure or eligible cancellation.                  |
+| Operational tools  | Metrics, playground, models, API keys, webhooks, logs, credits, infrastructure, members, settings, billing, and activity are managed from the dashboard. |
 
 ---
 

@@ -6,11 +6,7 @@ description: 'Regional base URLs, authentication, endpoints, response envelopes,
 BabySea exposes a regional `/v1` API for image and video generation. App-level responses use one envelope and one error format across inference providers.
 
 <CardGroup cols={3}>
-  <Card
-    title="Generations"
-    icon="wand-magic-sparkles"
-    href="/generations"
-  >
+  <Card title="Generations" icon="wand-magic-sparkles" href="/generations">
     Create, track, cancel, delete, and list generation records.
   </Card>
   <Card title="Webhooks" icon="link" href="/webhooks">
@@ -60,7 +56,7 @@ Keys start with `bye_`. The full key is shown once when you create or rotate it.
 | POST   | `/v1/generate/image/{model_identifier}`         | `generation:write`  | Start an image generation.                                                                                             |
 | POST   | `/v1/generate/video/{model_identifier}`         | `generation:write`  | Start a video generation.                                                                                              |
 | GET    | `/v1/content/{generation_id}`                   | `generation:read`   | Retrieve one generation record.                                                                                        |
-| GET    | `/v1/content/list`                              | `generation:read`   | List generation records. See [generations](/generations#list-generations) for pagination defaults.               |
+| GET    | `/v1/content/list`                              | `generation:read`   | List generation records. See [generations](/generations#list-generations) for pagination defaults.                     |
 | DELETE | `/v1/content/{generation_id}`                   | `generation:delete` | Delete a generation and stored output files.                                                                           |
 | POST   | `/v1/content/generation/cancel/{generation_id}` | `generation:delete` | Cancel an in-flight generation when it is still cancelable.                                                            |
 | GET    | `/v1/health/inference/providers`                | `health:read`       | Inference provider availability.                                                                                       |

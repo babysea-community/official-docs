@@ -90,7 +90,7 @@
             "group": "MCP server",
             "icon": "plug",
             "pages": [
-              "mcp/index",
+              "mcp",
               "mcp/connect",
               "mcp/tools"
             ]
