@@ -1,9 +1,9 @@
 ---
 title: 'Connect'
-description: 'Add the BabySea MCP server to Claude, Cursor, Windsurf, VS Code, or any MCP client'
+description: 'Add the BabySea MCP server to Claude, Cursor, Windsurf, VS Code, ChatGPT, Gemini CLI, Amazon Q, Zed, or any MCP client'
 ---
 
-Connect your agent or IDE to `https://babysea.ai/api/mcp` with your API key. The server uses Streamable HTTP - no SSE, no Redis, no session state.
+Connect your agent or IDE to `https://babysea.ai/api/mcp` with your API key. The server uses Streamable HTTP - no SSE, no Redis, no session state. Every tool includes annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`) and returns `structuredContent` for programmatic consumption.
 
 ## Claude Code
 
@@ -105,6 +105,73 @@ try {
   console.log(text);
 } finally {
   await client.close();
+}
+```
+
+## Amazon Q Developer
+
+Add to `~/.aws/amazonq/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "babysea": {
+      "url": "https://babysea.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <BABYSEA_API_KEY>"
+      }
+    }
+  }
+}
+```
+
+## ChatGPT
+
+Connect from the ChatGPT desktop app:
+
+1. Open **Settings → MCP Servers → Add**
+2. Enter server URL: `https://babysea.ai/api/mcp`
+3. Add header: `Authorization: Bearer <BABYSEA_API_KEY>`
+
+For stdio-only clients, use `mcp-remote`:
+
+```bash
+npx mcp-remote https://babysea.ai/api/mcp \
+  --header "Authorization: Bearer BABYSEA_API_KEY"
+```
+
+## Gemini CLI
+
+Add to `~/.gemini/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "babysea": {
+      "url": "https://babysea.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <BABYSEA_API_KEY>"
+      }
+    }
+  }
+}
+```
+
+## Zed
+
+Add to `settings.json` under `context_servers`:
+
+```json
+{
+  "context_servers": {
+    "babysea": {
+      "transport": "http",
+      "url": "https://babysea.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <BABYSEA_API_KEY>"
+      }
+    }
+  }
 }
 ```
 

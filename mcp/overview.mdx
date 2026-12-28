@@ -5,6 +5,8 @@ description: 'Connect AI agents to BabySea with 17 tools for image and video gen
 
 BabySea serves a [Model Context Protocol](https://modelcontextprotocol.io/) server at `/api/mcp`. Agents discover 17 tools mapped to the v1 API - generate images, generate videos, estimate costs, manage content, and check health across 3 regions.
 
+Every tool includes [annotations](https://modelcontextprotocol.io/specification/2025-06-18/server/tools#annotations) (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) and returns `structuredContent` alongside text for programmatic consumption.
+
 <CardGroup cols={2}>
   <Card icon="plug" href="/mcp/connect" title="Connect">
     Add the MCP server to your agent or IDE.
@@ -17,7 +19,7 @@ BabySea serves a [Model Context Protocol](https://modelcontextprotocol.io/) serv
 ## How it works
 
 ```
-Agent (Claude, Cursor, Windsurf, Copilot)
+Agent (Claude, Cursor, Windsurf, Copilot, ChatGPT, Gemini, Amazon Q, Zed)
   │
   ▼
 POST https://babysea.ai/api/mcp
@@ -28,7 +30,7 @@ POST https://babysea.ai/api/mcp
 BabySea MCP Server (mcp-handler v2, Streamable HTTP)
   │
   ▼
-BabySea v1 API (US / EU / JP)
+BabySea v1 API (US/EU/JP)
   │
   ▼
 99 models · 14 AI labs · 8 inference providers

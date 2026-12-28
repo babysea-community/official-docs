@@ -5,6 +5,12 @@ description: 'All 17 MCP tools mapped to the BabySea v1 API'
 
 The BabySea MCP server exposes 17 tools organized by API section. Every tool accepts an optional `region` parameter (`us`, `eu`, `jp`) - defaults to `us`.
 
+Every tool includes:
+
+- **`title`** - human-readable display name
+- **`annotations`** - `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint` for agent approval gates
+- **`structuredContent`** - typed JSON alongside text content for programmatic consumption
+
 ## Generation
 
 | Tool             | Description                                 |
