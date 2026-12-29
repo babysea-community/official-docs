@@ -232,6 +232,10 @@
           {
             "label": "Trust center",
             "href": "https://trust.babysea.ai"
+          },
+          {
+            "label": "Status",
+            "href": "https://status.babysea.ai"
           }
         ]
       },

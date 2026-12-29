@@ -6,19 +6,19 @@ One API for image and video workloads across inference providers, with routing, 
 
 ## Links
 
-| Resource | US | EU | JP |
-|---|---|---|---|
-| Dashboard | [us.babysea.ai](https://us.babysea.ai/home) | [eu.babysea.ai](https://eu.babysea.ai/home) | [jp.babysea.ai](https://jp.babysea.ai/home) |
+| Resource   | US                                                           | EU                                                           | JP                                                           |
+| ---------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| Dashboard  | [us.babysea.ai](https://us.babysea.ai/home)                  | [eu.babysea.ai](https://eu.babysea.ai/home)                  | [jp.babysea.ai](https://jp.babysea.ai/home)                  |
 | Playground | [us.babysea.ai/playground](https://us.babysea.ai/playground) | [eu.babysea.ai/playground](https://eu.babysea.ai/playground) | [jp.babysea.ai/playground](https://jp.babysea.ai/playground) |
-| API | `api.us.babysea.ai` | `api.eu.babysea.ai` | `api.jp.babysea.ai` |
+| API        | `api.us.babysea.ai`                                          | `api.eu.babysea.ai`                                          | `api.jp.babysea.ai`                                          |
 
-| Resource | Link |
-|---|---|
-| Documentation | [babysea.ai/docs](https://babysea.ai/docs) |
-| Website | [babysea.ai](https://babysea.ai) |
-| Status | [status.babysea.ai](https://status.babysea.ai) |
-| Trust center | [trust.babysea.ai](https://trust.babysea.ai) |
-| Support | [babysea.ai/support](https://babysea.ai/support) |
+| Resource      | Link                                             |
+| ------------- | ------------------------------------------------ |
+| Documentation | [babysea.ai/docs](https://babysea.ai/docs)       |
+| Website       | [babysea.ai](https://babysea.ai)                 |
+| Status        | [status.babysea.ai](https://status.babysea.ai)   |
+| Trust center  | [trust.babysea.ai](https://trust.babysea.ai)     |
+| Support       | [babysea.ai/support](https://babysea.ai/support) |
 
 ## What is included
 
