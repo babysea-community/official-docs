@@ -9,6 +9,68 @@ Subscribe to the [status page](https://status.babysea.ai) for incident updates.
 
 ---
 
+### Security hardening
+
+> December 29, 2026
+
+This release addresses multiple security findings from an independent infrastructure scan. All fixes are backward-compatible; no API, SDK, or webhook payload changes are required.
+
+**Authorization and access control**
+
+Custom domain management actions (create, delete, verify) now enforce server-side account ownership before performing any infrastructure or database operation. Previously, authorization relied solely on session authentication without verifying the caller's relationship to the target account.
+
+Domain values stored in the database are now validated as canonical hostnames and URL-encoded before every Vercel API call, preventing path traversal from stored records into infrastructure management endpoints.
+
+**Credit billing integrity**
+
+Credit refunds now require a matching reservation ledger entry. The refund amount is derived from the original reservation rather than from client-supplied metadata, preventing unbacked refund requests from minting spendable credits.
+
+Credit pack purchases through delayed-payment Stripe checkout sessions no longer allocate credits until payment succeeds. Pending orders are recorded but fulfillment is deferred until settlement confirms.
+
+Inline video generation finalization (BytePlus provider) now checks the generation's terminal state before writing a completion. If a user-initiated cancellation wins the race, the completion is skipped and credits are not charged, preventing the scenario where both a refund and output delivery could occur for the same generation.
+
+**Authentication**
+
+API key creation now enforces MFA compliance. Accounts with enrolled MFA factors must present an AAL2 session to mint new API keys. This prevents first-factor-only sessions from issuing long-lived credentials.
+
+The OTP sign-in return URL is now validated using the shared safe-redirect utility, consistent with all other authentication flows. Script-scheme URIs, protocol-relative URLs, and external destinations are rejected.
+
+Team invitation tokens are no longer readable by team members through the invitations table. The secret token column is restricted to the service role, and existing-user invitation acceptance now delivers the authentication link via email rather than returning it in the browser redirect.
+
+---
+
+### Signup hardening and incident response
+
+> December 27, 2026
+
+An external attacker conducted a systematic, multi-region penetration test against all three BabySea production environments (US, EU, JP) over approximately 71 minutes. No data was breached, no admin functions were accessed, and no credits were stolen. Core defenses - Supabase RLS, SSRF protections, admin access control, webhook URL validation, and Server Action integrity checks - held at 100%.
+
+The attack exposed four weaknesses in the signup flow, all of which have been remediated:
+
+**Signup rate limiting and CAPTCHA**
+
+All authentication pages (sign-in, sign-up) now require a Cloudflare Turnstile CAPTCHA token. Each region (US, EU, JP) has its own invisible Turnstile widget. Supabase GoTrue validates the token server-side, blocking scripted signups and bots.
+
+**Email verification enforcement**
+
+New accounts created via magic link must now click a confirmation email before gaining access. Accounts are created in an unconfirmed state until the email link is verified. This prevents mass account creation with unverifiable or disposable email addresses.
+
+**Email domain blocking**
+
+Signups with disposable email domains (mailinator.com, maildrop.cc, example.com, and 17 others) are now blocked at both the client (Zod schema validation) and database (trigger on `auth.users` INSERT) layers. Signups with @babysea.ai and related reserved domains are blocked for email/password but permitted for Google OAuth (team members).
+
+**User metadata sanitization**
+
+A database trigger now strips privilege-escalation fields (`role`, `is_admin`, `is_super_admin`, `permissions`, `scopes`, and others) from `raw_user_meta_data` on every INSERT and UPDATE to `auth.users`. This prevents attackers from injecting admin claims during signup, even if they bypass client validation.
+
+**Signup audit logging**
+
+A lightweight audit log now records the email domain and authentication provider for every signup. The table is RLS-protected and readable only by super admins, enabling detection of bulk signup sprees.
+
+All 246 attacker accounts were deleted, 3 attacker API keys were deactivated, and injected metadata was stripped from all remaining users across all three regions.
+
+---
+
 ### Webhook delivery hardening
 
 > May 14, 2026
