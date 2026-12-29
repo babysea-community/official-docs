@@ -14,7 +14,7 @@ One API for image and video workloads across inference providers, with routing, 
 
 | Resource | Link |
 |---|---|
-| Documentation | [docs.babysea.ai](https://docs.babysea.ai) |
+| Documentation | [babysea.ai/docs](https://babysea.ai/docs) |
 | Website | [babysea.ai](https://babysea.ai) |
 | Status | [status.babysea.ai](https://status.babysea.ai) |
 | Trust center | [trust.babysea.ai](https://trust.babysea.ai) |

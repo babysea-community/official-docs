@@ -194,7 +194,7 @@
         "items": [
           {
             "label": "Docs",
-            "href": "https://docs.babysea.ai"
+            "href": "https://babysea.ai/docs"
           },
           {
             "label": "Pricing",
@@ -227,7 +227,7 @@
           },
           {
             "label": "Changelog",
-            "href": "https://docs.babysea.ai/changelog"
+            "href": "https://babysea.ai/docs/changelog"
           },
           {
             "label": "Trust center",
