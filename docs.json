@@ -290,10 +290,6 @@
       "twitter:card": "summary_large_image"
     }
   },
-  "banner": {
-    "content": "Get [$1 in free credits](https://us.babysea.ai/auth/sign-up) for API testing",
-    "dismissible": true
-  },
   "thumbnails": {
     "background": "/static/docs.png"
   },
