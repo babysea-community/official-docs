@@ -1,0 +1,249 @@
+---
+title: 'Reliability'
+description: 'Circuit breaker, provider failover, credit reservation, webhook retries, and multi-region routing'
+---
+
+BabySea monitors per-provider latency and error rates in real time, automatically rerouting image and video generation requests to healthy providers. Reserved credits are refunded instantly if a job fails after all fallback attempts.
+
+## How BabySea detects and reroutes around a failing provider
+
+Each inference provider runs behind a **circuit breaker** backed by Upstash Redis. The circuit breaker tracks success and failure counts in a 5-minute sliding window and transitions between three states:
+
+| State       | Label in API | Behavior                                                                  |
+| ----------- | ------------ | ------------------------------------------------------------------------- |
+| `closed`    | `healthy`    | Normal traffic flow. Provider receives requests in order.                 |
+| `open`      | `degraded`   | Provider moved to the end of the sequence. Healthy providers tried first. |
+| `half_open` | `recovering` | Cooldown elapsed. One probe request allowed to test recovery.             |
+
+### Trip conditions
+
+The circuit trips from `closed` to `open` when:
+
+- At least **5 attempts** have occurred in the current window, and
+- The **failure rate reaches 50%** or higher.
+
+After 30 seconds, the circuit transitions to `half_open`. If the next request succeeds, the circuit closes. If it fails, the circuit re-opens with a fresh 30-second cooldown.
+
+### Failover sequence
+
+When a generation request arrives, BabySea builds a provider sequence from the `generation_provider_order` field. Before submitting to any provider:
+
+<Steps>
+  <Step title="Resolve provider order">
+    If the order is `"fastest"`, BabySea reads the Databricks-exported ranking
+    from Upstash Redis for the requested model and region. If unavailable, it
+    falls back to the model's static provider order.
+  </Step>
+  <Step title="Apply circuit breaker reordering">
+    Providers with `open` circuits move to the end of the sequence. `closed` and
+    `half_open` providers keep their position.
+  </Step>
+  <Step title="Attempt providers sequentially">
+    The route handler submits to the first provider. If it fails, BabySea waits
+    a 6-second grace period for in-flight webhooks, then attempts the next
+    provider.
+  </Step>
+  <Step title="Record outcome">
+    Each provider attempt records a success or failure in Redis. This feeds back
+    into the circuit breaker for future requests.
+  </Step>
+</Steps>
+
+If all providers fail, BabySea returns a `generation.failed` status and refunds the reserved credits automatically.
+
+### Fail-open design
+
+If Redis is unavailable, the circuit breaker is disabled and all providers are treated as healthy. The same pattern applies to the adaptive routing cache and rate limiter. BabySea never blocks a generation request due to an infrastructure dependency failure.
+
+## Observability data available via API
+
+### Provider health
+
+`GET /v1/health/inference/providers` returns real-time circuit breaker state for each provider:
+
+```json
+{
+  "status": "success",
+  "data": {
+    "healthy": true,
+    "providers": [
+      {
+        "provider": "replicate",
+        "status": "healthy",
+        "failure_rate": 0.02,
+        "window": {
+          "total_attempts": 142,
+          "failures": 3,
+          "successes": 139,
+          "duration_seconds": 300
+        }
+      },
+      {
+        "provider": "bfl",
+        "status": "degraded",
+        "failure_rate": 0.65,
+        "window": {
+          "total_attempts": 12,
+          "failures": 8,
+          "successes": 4,
+          "duration_seconds": 300
+        }
+      }
+    ],
+    "providers_total": 8
+  }
+}
+```
+
+**Scope required:** `health:read`
+
+### Additional health endpoints
+
+| Endpoint                          | Scope          | Returns                                     |
+| --------------------------------- | -------------- | ------------------------------------------- |
+| `GET /v1/health/inference/models` | `health:read`  | Per-model availability and provider support |
+| `GET /v1/health/cache`            | `health:read`  | Redis connection and cache layer status     |
+| `GET /v1/health/storage`          | `health:read`  | Supabase Storage availability               |
+| `GET /v1/status`                  | `account:read` | API key validation and account status       |
+
+### Usage analytics
+
+`GET /v1/usage` returns aggregated generation statistics for the authenticated account, including total generations, success rate, provider distribution, and credit consumption. The dashboard surfaces these metrics with time-series charts.
+
+### Adaptive routing data
+
+When `generation_provider_order` is set to `"fastest"`, BabySea reads per-model provider rankings from Upstash Redis. These rankings are computed nightly by a Databricks Lakeflow pipeline that analyzes execution outcomes (latency, success rate) from a Bronze/Silver/Gold medallion architecture. Each region (US, EU, JP) maintains isolated rankings based on its own execution history.
+
+The ranking cache key follows the format `predictive:ranking:<region>:<model>` and contains:
+
+- `providers_ranked` - ordered list of providers by predicted performance
+- `scores` - numerical score per provider
+- `attempts_total` - sample size used for the ranking
+- `window_hours` - lookback window for the ranking computation
+
+## Webhook retries and signature verification
+
+### Signing
+
+Every webhook delivery is signed with HMAC-SHA256 using the endpoint's secret. The signature header format follows the Stripe convention:
+
+```
+X-BabySea-Signature: t=1704067200,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56ff536d0ce8e108d8bd
+```
+
+The signed content is `<unix_timestamp>.<json_payload>`. Consumers verify by:
+
+1. Extracting `t=` and `v1=` from the `X-BabySea-Signature` header
+2. Reconstructing the signed content: `${t}.${rawBody}`
+3. Computing HMAC-SHA256 with their webhook secret
+4. Comparing the hex digest using timing-safe comparison
+5. Rejecting if the timestamp is older than 5 minutes (recommended tolerance)
+
+### Retry schedule
+
+Failed deliveries retry up to 5 times with bounded backoff:
+
+| Attempt | Delay    |
+| ------- | -------- |
+| 1       | 0 ms     |
+| 2       | 500 ms   |
+| 3       | 1,500 ms |
+| 4       | 3,000 ms |
+| 5       | 5,000 ms |
+
+Each delivery has a 5-second timeout. All attempts are logged in `webhook_log` with status code, error, and attempt count.
+
+### Auto-disable and dead letter queue
+
+After **15 consecutive delivery failures**, the webhook endpoint is automatically disabled (`is_active = false`). Events that arrive while the endpoint is disabled are stored in a **dead letter queue** (DLQ) with a 72-hour expiry. The dashboard shows a banner with the queued event count and a button to deliver them.
+
+### Event types
+
+| Event                  | Trigger                                       |
+| ---------------------- | --------------------------------------------- |
+| `generation.started`   | Generation submitted to an inference provider |
+| `generation.completed` | Provider returned output successfully         |
+| `generation.failed`    | All providers failed or generation timed out  |
+| `generation.canceled`  | Generation canceled by the account            |
+| `credits.low_balance`  | Credit balance crossed an alert threshold     |
+| `webhook.test`         | Manual test event from the dashboard          |
+
+## Reserve, settle, and refund credit flow
+
+BabySea uses a **reserve-before-execution** billing model. Credits are deducted atomically before any provider receives the request. This prevents the TOCTOU race condition where two concurrent requests both pass a balance check but only one has enough credits.
+
+### Credit lifecycle during a generation
+
+```
+Request arrives
+    │
+    ▼
+┌──────────────────┐
+│ reserveCredits() │ ── Atomic check + deduct
+└────────┬─────────┘
+         │
+         ▼
+   Submit to provider
+         │
+    ┌────┴────┐
+    │         │
+ Success    Failure
+    │         │
+    ▼         ▼
+chargeCredits()  refundCredits()
+(ledger entry,   (credits returned,
+ no balance      alerts re-armed)
+ change)
+```
+
+### Reserve
+
+`reserveCredits()` calls the `reserve_credits` database RPC with the account ID, model, cost, and generation ID. The RPC checks the balance and deducts in a single transaction. If the balance is insufficient, no deduction occurs and the request returns `BSE2003 insufficient_credits`.
+
+### Charge
+
+When a provider webhook confirms success, `chargeCredits()` writes a `charge` ledger entry. This does not change the balance - the money was already deducted at reservation. The ledger entry lets accounts distinguish pending reservations from confirmed charges.
+
+### Refund
+
+When all providers fail, `refundCredits()` returns the reserved amount. Refunds are idempotent - calling refund twice for the same generation ID is a no-op. After refund, credit alert thresholds are re-armed so the account receives alerts based on the restored balance.
+
+### Idempotency guarantees
+
+Three unique partial indexes on `credit_ledger` prevent double-processing:
+
+| Index                                 | Prevents                                            |
+| ------------------------------------- | --------------------------------------------------- |
+| `idx_credit_ledger_charge_idempotent` | Duplicate charges for the same generation           |
+| `idx_credit_ledger_refund_idempotent` | Duplicate refunds for the same generation           |
+| `idx_credit_ledger_add_idempotent`    | Duplicate credit additions (Stripe webhook retries) |
+
+A `CHECK (tokens >= 0)` constraint on the `credits` table prevents negative balances at the database level.
+
+## Multi-region routing
+
+BabySea operates three isolated regional stacks:
+
+| Region | API endpoint        | Database | Storage  | Routing intelligence |
+| ------ | ------------------- | -------- | -------- | -------------------- |
+| US     | `api.us.babysea.ai` | Isolated | Isolated | Isolated             |
+| EU     | `api.eu.babysea.ai` | Isolated | Isolated | Isolated             |
+| JP     | `api.jp.babysea.ai` | Isolated | Isolated | Isolated             |
+
+### Regional isolation
+
+Each region maintains its own:
+
+- **Database** - generation records, credit balances, API keys, and webhook configurations do not cross region boundaries
+- **Storage** - generated output files are stored in the region where the request was processed
+- **Circuit breaker state** - provider health metrics are tracked per region
+- **Adaptive routing rankings** - Databricks computes separate provider rankings for each region based on that region's execution history
+- **Upstash Redis** - rate limits, concurrency slots, and idempotency keys are regional
+
+### Failover within a region
+
+Failover occurs across providers within a single region. A request to `api.eu.babysea.ai` tries all configured providers for the requested model using the EU region's circuit breaker state and adaptive rankings. BabySea does not fail over across regions - data stays in the region where the request was sent.
+
+### Choosing a region
+
+Pass the `region` parameter (`us`, `eu`, or `jp`) in generation tool calls via MCP, or send requests directly to the regional API endpoint. The default is US.

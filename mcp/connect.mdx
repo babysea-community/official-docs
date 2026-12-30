@@ -1,86 +1,11 @@
 ---
 title: 'Connect'
-description: 'Add the BabySea MCP server to Claude, Cursor, Windsurf, VS Code, ChatGPT, Gemini CLI, Amazon Q, Zed, or any MCP client'
+description: 'Add the BabySea MCP server to Claude, Cursor, VS Code, Copilot, Kiro, JetBrains, Codex, Vibe, or any MCP client'
 ---
 
 Connect your agent or IDE to `https://babysea.ai/api/mcp` with your API key. The server uses Streamable HTTP - no SSE, no Redis, no session state. Every tool includes annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`) and returns `structuredContent` for programmatic consumption.
 
-## Claude Code
-
-```bash
-claude mcp add --transport http babysea https://babysea.ai/api/mcp \
-  --header "Authorization: Bearer BABYSEA_API_KEY"
-```
-
-Verify the connection:
-
-```bash
-claude mcp list
-```
-
-Then ask Claude to use a tool:
-
-```
-Use the list_models tool to show available image models.
-```
-
-## Cursor
-
-Add to `.cursor/mcp.json` in your project root:
-
-```json
-{
-  "mcpServers": {
-    "babysea": {
-      "url": "https://babysea.ai/api/mcp",
-      "headers": {
-        "Authorization": "Bearer <BABYSEA_API_KEY>"
-      }
-    }
-  }
-}
-```
-
-## Windsurf
-
-Add to `mcp_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "babysea": {
-      "serverUrl": "https://babysea.ai/api/mcp",
-      "headers": {
-        "Authorization": "Bearer <BABYSEA_API_KEY>"
-      }
-    }
-  }
-}
-```
-
-## VS Code Copilot
-
-Add to `.vscode/settings.json`:
-
-```json
-{
-  "mcp": {
-    "servers": {
-      "babysea": {
-        "type": "http",
-        "url": "https://babysea.ai/api/mcp",
-        "headers": {
-          "Authorization": "Bearer <BABYSEA_API_KEY>"
-        }
-      }
-    }
-  }
-}
-```
-
 ## AI SDK
-
-Connect from a Node.js or Edge application:
 
 ```typescript
 import { createMCPClient } from '@ai-sdk/mcp';
@@ -140,6 +65,48 @@ npx mcp-remote https://babysea.ai/api/mcp \
   --header "Authorization: Bearer BABYSEA_API_KEY"
 ```
 
+## Claude Code
+
+```bash
+claude mcp add --transport http babysea https://babysea.ai/api/mcp \
+  --header "Authorization: Bearer BABYSEA_API_KEY"
+```
+
+Verify the connection:
+
+```bash
+claude mcp list
+```
+
+## Codex
+
+Add to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.babysea]
+url = "https://babysea.ai/api/mcp"
+
+[mcp_servers.babysea.headers]
+Authorization = "Bearer <BABYSEA_API_KEY>"
+```
+
+## Cursor
+
+Add to `.cursor/mcp.json` in your project root:
+
+```json
+{
+  "mcpServers": {
+    "babysea": {
+      "url": "https://babysea.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <BABYSEA_API_KEY>"
+      }
+    }
+  }
+}
+```
+
 ## Gemini CLI
 
 Add to `~/.gemini/settings.json`:
@@ -157,15 +124,14 @@ Add to `~/.gemini/settings.json`:
 }
 ```
 
-## Zed
+## GitHub Copilot
 
-Add to `settings.json` under `context_servers`:
+Add to `.mcp.json` in your project root:
 
 ```json
 {
-  "context_servers": {
+  "mcpServers": {
     "babysea": {
-      "transport": "http",
       "url": "https://babysea.ai/api/mcp",
       "headers": {
         "Authorization": "Bearer <BABYSEA_API_KEY>"
@@ -175,26 +141,123 @@ Add to `settings.json` under `context_servers`:
 }
 ```
 
-## MCP Inspector
+## GitLab Duo
 
-Test tools locally without an agent:
+Add to `.gitlab/duo/mcp.json`:
 
-```bash
-npx @modelcontextprotocol/inspector@latest --cli https://babysea.ai/api/mcp \
-  --transport http \
-  --header "Authorization: Bearer BABYSEA_API_KEY" \
-  --method tools/list
+```json
+{
+  "mcpServers": {
+    "babysea": {
+      "type": "http",
+      "url": "https://babysea.ai/api/mcp"
+    }
+  }
+}
 ```
 
-Call a specific tool:
+Set `BABYSEA_API_KEY` in your environment. GitLab Duo passes env vars via the MCP client.
 
-```bash
-npx @modelcontextprotocol/inspector@latest --cli https://babysea.ai/api/mcp \
-  --transport http \
-  --header "Authorization: Bearer BABYSEA_API_KEY" \
-  --method tools/call \
-  --tool-name get_status \
-  --tool-arg region=us
+## JetBrains
+
+Open **Settings → Tools → AI Assistant → Model Context Protocol (MCP)**, click **+**, select **Add HTTP Server**, and paste:
+
+```json
+{
+  "mcpServers": {
+    "babysea": {
+      "url": "https://babysea.ai/api/mcp"
+    }
+  }
+}
+```
+
+Set the Authorization header in the server configuration dialog.
+
+## Kiro
+
+Add to `.kiro/settings/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "babysea": {
+      "url": "https://babysea.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <BABYSEA_API_KEY>"
+      }
+    }
+  }
+}
+```
+
+## MCP (generic)
+
+Any MCP client that supports Streamable HTTP:
+
+```json
+{
+  "mcpServers": {
+    "babysea": {
+      "url": "https://babysea.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <BABYSEA_API_KEY>"
+      }
+    }
+  }
+}
+```
+
+## Mistral Vibe
+
+Add to `~/.vibe/config.toml`:
+
+```toml
+[[mcp_servers]]
+name = "babysea"
+transport = "http"
+url = "https://babysea.ai/api/mcp"
+
+[mcp_servers.auth]
+type = "static"
+api_key_env = "BABYSEA_API_KEY"
+api_key_header = "Authorization"
+api_key_format = "Bearer {token}"
+```
+
+## VS Code
+
+Add to `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "babysea": {
+      "type": "http",
+      "url": "https://babysea.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <BABYSEA_API_KEY>"
+      }
+    }
+  }
+}
+```
+
+## Windsurf
+
+Add to `~/.codeium/windsurf/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "babysea": {
+      "serverUrl": "https://babysea.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <BABYSEA_API_KEY>"
+      }
+    }
+  }
+}
 ```
 
 ## Troubleshooting

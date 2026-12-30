@@ -19,7 +19,7 @@ Every tool includes [annotations](https://modelcontextprotocol.io/specification/
 ## How it works
 
 ```
-Agent (Claude, Cursor, Windsurf, Copilot, ChatGPT, Gemini, Amazon Q, Zed)
+Agent (Claude, Cursor, Copilot, ChatGPT, Gemini, Kiro, JetBrains, Codex, +7)
   │
   ▼
 POST https://babysea.ai/api/mcp
@@ -33,7 +33,7 @@ BabySea MCP Server (mcp-handler v2, Streamable HTTP)
 BabySea v1 API (US/EU/JP)
   │
   ▼
-102 models · 14 AI labs · 8 inference providers
+100+ models · 15 AI labs · 8 inference providers
 ```
 
 The MCP server authenticates with your BabySea API key and forwards tool calls to the regional v1 API. Each tool accepts an optional `region` parameter (`us`, `eu`, `jp`) - defaults to `us`.

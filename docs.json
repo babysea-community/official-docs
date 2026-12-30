@@ -68,6 +68,13 @@
               "account/billing",
               "account/activity"
             ]
+          },
+          {
+            "group": "Architecture",
+            "icon": "diagram-project",
+            "pages": [
+              "architecture/reliability"
+            ]
           }
         ]
       },
@@ -195,6 +202,10 @@
           {
             "label": "Docs",
             "href": "https://babysea.ai/docs"
+          },
+          {
+            "label": "Comparison",
+            "href": "https://babysea.ai/comparison"
           },
           {
             "label": "Pricing",

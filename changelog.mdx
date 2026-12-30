@@ -9,27 +9,31 @@ Subscribe to the [status page](https://status.babysea.ai) for incident updates.
 
 ---
 
-### New models, 3D generation, Kling update, BabyBot fix, and schema infrastructure
+### New models, 3D generation, multi-input video routing, and Kling update
 
 > December 30, 2026
 
-Added 13 models across 4 AI labs, removed 5 deprecated models, added GLB format support for 3D generation, fixed BabyBot Web Bot Auth signing, and shipped infrastructure improvements to FAL multi-endpoint routing and schema validation.
+Added 11 models across 4 AI labs, removed 5 deprecated models, added GLB output format for 3D generation, and expanded Fal provider routing to support reference-to-video and video-to-video editing inputs.
+
+**Multi-input video routing**
+
+Fal-backed models now route to the correct provider endpoint based on input type: text-only, single image, multiple reference images, or video file. This enables reference-to-video (send multiple images) and video-to-video editing (send a video file) on supported models through the same `generation_input_file` field.
 
 **Kling models**
 
-Kling v4.0 now has FAL support with 4 endpoints (text-to-video, image-to-video, reference-to-video, video-to-video/edit) via the new FAL_4 infrastructure. Added Kling v4.5 Preview, v4.0 Flash, and v4.0 Image. Removed deprecated Kling v2.5 Turbo Pro and v2.6.
+Kling v4.0 now supports Fal as an inference provider with text-to-video, image-to-video, reference-to-video, and video editing. Duration range expanded to 3-30 seconds with resolution tuning. Added Kling v4.5 Preview, v4.0 Flash, and v4.0 Image. Removed deprecated Kling v2.5 Turbo Pro and v2.6.
 
 **Wan 2.7 video models**
 
-Added 4 Wan 2.7 video models with Alibaba Cloud and Fal inference: text-to-video, image-to-video, reference-to-video, and video editing.
+Added 4 Wan 2.7 video models on Alibaba Cloud and Fal: text-to-video, image-to-video, reference-to-video, and video editing.
 
-**FAL_4 endpoint support**
+**Tencent Hunyuan 3D models**
 
-The FAL provider dispatch now supports up to 4 endpoints per model (FAL_1 through FAL_4). The route handler selects the endpoint based on input: no files (FAL_1), single image (FAL_2), multiple images (FAL_3), or video file (FAL_4).
+Added 3 Hunyuan 3D models (v3.6, v3.1, Express) with GLB output format for 3D asset generation.
 
-**Schema rules enforcement**
+**Google Gemini Omni 1.2 Flash**
 
-Enforced `maxInputFiles` hard cap of 3 across all models. All `supportedRatios` arrays are now vertical. All RAW_SCHEMA fields are horizontal single lines. Config field ordering (Rule 1.6) and `toProviderInput` mapping order (Rule 1.2) corrected across the full catalog.
+Added Gemini Omni 1.2 Flash on Replicate and Fal with text-to-video, image-to-video, reference-to-video, and video editing support.
 
 **Models added:**
 
@@ -47,7 +51,7 @@ Enforced `maxInputFiles` hard cap of 3 across all models. All `supportedRatios` 
 
 **Models updated:**
 
-- kling/v4.0 — added FAL provider (4 endpoints), duration expanded from [5, 10] to [3, 30], added resolution tuning
+- kling/v4.0, added Fal provider, duration expanded to 3-30s, added resolution tuning
 
 **Models removed (deprecated):**
 
@@ -57,18 +61,12 @@ Enforced `maxInputFiles` hard cap of 3 across all models. All `supportedRatios` 
 - tencent/hunyuan-image-3
 - tencent/hunyuan-video
 
-**BabyBot Web Bot Auth fix:**
+**Platform fixes:**
 
-- Key ID corrected from `babybot-1` to the JWK thumbprint used in the key directory
-- Request signatures now cover `@authority` and `signature-agent` with `tag="web-bot-auth"`
-- Outbound requests now include `Signature-Agent: "https://babysea.ai"` header
-- Added explicit robots.txt policy: BabyBot follows rules for `User-agent: BabyBot`
-- Health check documentation now specifies provider hosts and 60-second intervals
-
-**UI updates:**
-
-- HappyHorse icon now displays correctly across all pages (was using Qwen icon)
-- API references page groups Alibaba Cloud models by AI lab (ATH AI Innovation Unit, Qwen Team, Tongyi Lab, Tongyi-MAI)
+- BabyBot Web Bot Auth request signing corrected per Cloudflare review
+- Input file validation now enforces a maximum of 3 files per generation
+- Video route error mapping corrected for Alibaba Cloud and BFL providers
+- Cancel race guard added to OpenAI and Runway video finalization
 
 ---
 
