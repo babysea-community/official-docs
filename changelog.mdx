@@ -9,6 +9,104 @@ Subscribe to the [status page](https://status.babysea.ai) for incident updates.
 
 ---
 
+### New models, Kling inference update, and schema infrastructure
+
+> December 30, 2026
+
+Added 8 models across 2 AI labs, removed 2 deprecated models, and shipped infrastructure improvements to FAL multi-endpoint routing and schema validation.
+
+**Kling models**
+
+Kling v4.0 now has FAL support with 4 endpoints (text-to-video, image-to-video, reference-to-video, video-to-video/edit) via the new FAL_4 infrastructure. Added Kling v4.5 Preview, v4.0 Flash, and v4.0 Image. Removed deprecated Kling v2.5 Turbo Pro and v2.6.
+
+**Wan 2.7 video models**
+
+Added 4 Wan 2.7 video models with Alibaba Cloud and Fal inference: text-to-video, image-to-video, reference-to-video, and video editing.
+
+**FAL_4 endpoint support**
+
+The FAL provider dispatch now supports up to 4 endpoints per model (FAL_1 through FAL_4). The route handler selects the endpoint based on input: no files (FAL_1), single image (FAL_2), multiple images (FAL_3), or video file (FAL_4).
+
+**Schema rules enforcement**
+
+Enforced `maxInputFiles` hard cap of 3 across all models. All `supportedRatios` arrays are now vertical. All RAW_SCHEMA fields are horizontal single lines. Config field ordering (Rule 1.6) and `toProviderInput` mapping order (Rule 1.2) corrected across the full catalog.
+
+**Models added:**
+
+- alibabacloud/wan-2.7-t2v
+- alibabacloud/wan-2.7-i2v
+- alibabacloud/wan-2.7-r2v
+- alibabacloud/wan-2.7-videoedit
+- kling/v4.0-flash
+- kling/v4.0-image
+- kling/v4.5-preview
+
+**Models updated:**
+
+- kling/v4.0 — added FAL provider (4 endpoints), duration expanded from [5, 10] to [3, 30], added resolution tuning
+
+**Models removed (deprecated):**
+
+- kling/v2.5-turbo-pro
+- kling/v2.6
+
+**UI updates:**
+
+- HappyHorse icon now displays correctly across all pages (was using Qwen icon)
+- API references page groups Alibaba Cloud models by AI lab (ATH AI Innovation Unit, Qwen Team, Tongyi Lab, Tongyi-MAI)
+
+---
+
+### New models, Black Forest Labs video inference, and Alibaba Cloud API migration
+
+> December 29, 2026
+
+Added 14 models across 5 AI labs, with Black Forest Labs and Alibaba Cloud now available as video inference providers.
+
+**Black Forest Labs video inference**
+
+Black Forest Labs is now available as a direct video inference provider for FLUX 3 Video. The video route uses the BFL async polling API with `x-key` authentication, matching the existing BFL image pattern.
+
+**Alibaba Cloud video inference**
+
+Alibaba Cloud is now available as a video inference provider for Wan 3.0 and HappyHorse models. Select it with `generation_provider_order` when the chosen model supports it.
+
+**Alibaba Cloud API migration**
+
+All Alibaba Cloud API calls (image and video) have been migrated from the legacy `dashscope-intl.aliyuncs.com` domain to the workspace-dedicated `ws-s2yf8ureysnaboyf.ap-southeast-1.maas.aliyuncs.com` domain for improved performance and stability.
+
+**Models added:**
+
+- alibabacloud/happyhorse-1.1
+- alibabacloud/wan-3.0-video
+- alibabacloud/wan-3.0-video-prime
+- bytedance/seedance-2.0
+- bytedance/seedance-2.0-fast
+- bytedance/seedance-2.0-mini
+- bytedance/seedance-2.5
+- bytedance/seedance-2.5-flash
+- google/nano-banana-3
+- google/nano-banana-2.1
+- google/nano-banana-2-lite
+- luma/ray-3.2
+- minimax/h3-max
+- minimax/h3-max-turbo
+
+**Models removed (deprecated):**
+
+- google/imagen-3
+- google/imagen-3-fast
+- google/imagen-4
+- google/imagen-4-fast
+- google/imagen-4-ultra
+- google/veo-2
+- google/veo-3
+- google/veo-3-fast
+- google/veo-3.1
+- google/veo-3.1-fast
+
+---
+
 ### Security hardening
 
 > December 29, 2026
