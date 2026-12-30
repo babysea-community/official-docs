@@ -9,11 +9,11 @@ Subscribe to the [status page](https://status.babysea.ai) for incident updates.
 
 ---
 
-### New models, Kling inference update, and schema infrastructure
+### New models, 3D generation, Kling update, BabyBot fix, and schema infrastructure
 
 > December 30, 2026
 
-Added 8 models across 2 AI labs, removed 2 deprecated models, and shipped infrastructure improvements to FAL multi-endpoint routing and schema validation.
+Added 13 models across 4 AI labs, removed 5 deprecated models, added GLB format support for 3D generation, fixed BabyBot Web Bot Auth signing, and shipped infrastructure improvements to FAL multi-endpoint routing and schema validation.
 
 **Kling models**
 
@@ -40,6 +40,10 @@ Enforced `maxInputFiles` hard cap of 3 across all models. All `supportedRatios` 
 - kling/v4.0-flash
 - kling/v4.0-image
 - kling/v4.5-preview
+- google/gemini-omni-1.2-flash
+- tencent/hunyuan-3d-3.6
+- tencent/hunyuan-3d-3.1
+- tencent/hunyuan-3d-express
 
 **Models updated:**
 
@@ -49,6 +53,17 @@ Enforced `maxInputFiles` hard cap of 3 across all models. All `supportedRatios` 
 
 - kling/v2.5-turbo-pro
 - kling/v2.6
+- tencent/hunyuan-image-2.1
+- tencent/hunyuan-image-3
+- tencent/hunyuan-video
+
+**BabyBot Web Bot Auth fix:**
+
+- Key ID corrected from `babybot-1` to the JWK thumbprint used in the key directory
+- Request signatures now cover `@authority` and `signature-agent` with `tag="web-bot-auth"`
+- Outbound requests now include `Signature-Agent: "https://babysea.ai"` header
+- Added explicit robots.txt policy: BabyBot follows rules for `User-agent: BabyBot`
+- Health check documentation now specifies provider hosts and 60-second intervals
 
 **UI updates:**
 
