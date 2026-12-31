@@ -271,31 +271,6 @@
             "href": "https://status.babysea.ai"
           }
         ]
-      },
-      {
-        "header": "TERMS & PRIVACY",
-        "items": [
-          {
-            "label": "Terms of use",
-            "href": "https://babysea.ai/terms-of-use"
-          },
-          {
-            "label": "Privacy policy",
-            "href": "https://babysea.ai/privacy-policy"
-          },
-          {
-            "label": "DPA",
-            "href": "https://babysea.ai/data-processing-agreement"
-          },
-          {
-            "label": "AI principles",
-            "href": "https://babysea.ai/ai-principles"
-          },
-          {
-            "label": "Security",
-            "href": "https://babysea.ai/security"
-          }
-        ]
       }
     ]
   },
