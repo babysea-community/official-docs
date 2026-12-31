@@ -1,0 +1,97 @@
+---
+title: 'BYOK'
+description: 'Bring your own inference provider API keys'
+---
+
+BYOK lets you store your own inference provider API keys and route generations through your accounts. BabySea handles schema validation, failover, webhooks, and error normalization. You pay the inference provider directly.
+
+## Access
+
+| Role            | Can view | Can connect | Can rotate | Can delete |
+| --------------- | :------: | :---------: | :--------: | :--------: |
+| `primary-owner` |   Yes    |     Yes     |    Yes     |    Yes     |
+| `owner`         |   Yes    |     Yes     |    Yes     |    Yes     |
+| `member`        |   Yes    |     No      |     No     |     No     |
+
+BYOK is available on Starter, Pro, Scale, and Enterprise plans. Free tier accounts can view provider cards but cannot connect keys.
+
+## Supported inference providers
+
+| Inference provider | Validation endpoint       | Key format    |
+| ------------------ | ------------------------- | ------------- |
+| Alibaba Cloud      | `GET /api/v1/models`      | `sk-...`      |
+| Black Forest Labs  | `GET /v1/credits`         | BFL API key   |
+| BytePlus           | `GET /api/v3/models`      | Ark API key   |
+| Cloudflare         | `GET /accounts/{id}`      | API token     |
+| Fal                | `GET /v1/account/billing` | `fal_sk_...`  |
+| OpenAI             | `GET /v1/me`              | `sk-proj-...` |
+| Replicate          | `GET /v1/account`         | `r8_...`      |
+| Runway             | `GET /v1/avatars`         | `key_...`     |
+
+Keys are encrypted at rest with AES-256-GCM and validated against the inference provider before saving.
+
+## Connect a key
+
+<Steps>
+
+<Step title="Open the BYOK page">
+  Navigate to **BYOK** in the team sidebar.
+</Step>
+
+<Step title="Click Connect on a provider card">
+  Paste your inference provider API key. For Cloudflare, also enter your Account
+  ID.
+</Step>
+
+<Step title="Save">
+  BabySea pings the inference provider to verify the key, encrypts it, and
+  stores it. Invalid keys are rejected before saving.
+</Step>
+
+</Steps>
+
+## How routing works
+
+When a generation request hits a provider where you have a stored key, BabySea uses your key instead of the platform key. Providers without a stored key continue using BabySea's key at standard pricing.
+
+```
+Request → BabySea API key auth → check for BYOK key → route to inference provider
+                                  ├── BYOK key found → use your key, BYOK pricing
+                                  └── no BYOK key   → use platform key, standard pricing
+```
+
+BYOK is per-provider. Store a key for Replicate and BFL but not Fal - Replicate and BFL calls use your key at BYOK pricing, Fal calls use the platform key at standard pricing.
+
+## Pricing
+
+BYOK uses the same credit system as standard API keys. The difference is cost.
+
+| Output type | BYOK price       | Standard price          |
+| ----------- | ---------------- | ----------------------- |
+| Image       | $0.005 per image | $0.00–$0.14 per image   |
+| Video       | $0.01 per second | $0.005–$0.12 per second |
+
+The same reserve/charge/refund lifecycle applies. Credits are reserved before the inference provider call and refunded on failure.
+
+## Same infrastructure
+
+BYOK does not change how BabySea works. These features are identical for BYOK and standard generations:
+
+- Adaptive routing and circuit breaker failover
+- HMAC-SHA256 signed webhook delivery with dead letter queue
+- 43 typed BSE error codes
+- 100+ unified model schemas
+- Execution metrics, latency percentiles, and cost tracking
+- API key scopes, IP allowlists, and MFA enforcement
+
+## Rotate a key
+
+Click **Rotate** on a connected provider card and paste the new key. BabySea validates the new key before replacing the old one. The old key is deleted immediately.
+
+## Delete a key
+
+Click the delete button on a connected provider card. Generations for that inference provider fall back to BabySea's platform key at standard pricing.
+
+## Identifying BYOK generations
+
+BYOK generations include `generation_is_byok: true` in the generation record. The credits table shows a BYOK badge next to the model name. The cost estimate endpoint reflects BYOK pricing when your account has stored keys.

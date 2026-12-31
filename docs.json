@@ -52,6 +52,7 @@
             "pages": [
               "workspace/metrics",
               "workspace/api-keys",
+              "workspace/byok",
               "workspace/webhook",
               "workspace/logs",
               "workspace/credits",

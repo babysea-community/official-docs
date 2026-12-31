@@ -9,6 +9,46 @@ Subscribe to the [status page](https://status.babysea.ai) for incident updates.
 
 ---
 
+### Bring Your Own Key (BYOK)
+
+> January 1, 2027
+
+Use your own inference provider API keys with BabySea. Store keys for any of the 8 supported providers and route generations through your own accounts while keeping BabySea's schema validation, failover, webhooks, and error normalization.
+
+**How it works**
+
+Store an API key for any provider - Replicate, Fal, BFL, Runway, OpenAI, BytePlus, Cloudflare, or Alibaba Cloud. When a generation request hits a provider where you have a stored key, BabySea uses your key instead of the platform key. Providers where you don't have a key continue using BabySea's key at standard pricing. Requests are still made with your BabySea API key - BabySea routes them through your provider key automatically. Keys are encrypted at rest with AES-256-GCM and validated against the provider on save.
+
+**Pricing**
+
+BYOK uses the same credit system as standard API keys. The difference is cost: BYOK generations are charged at a flat price of $0.005 per image and $0.01 per video (per second) from your credit balance, since you pay the provider directly. Standard pricing covers both provider cost and platform fee.
+
+**Paid plans only**
+
+BYOK is available on Starter, Pro, Scale, and Enterprise plans. Free tier accounts can view provider cards but cannot connect keys.
+
+**Per-provider flexibility**
+
+BYOK is per-provider, not all-or-nothing. Store a key for Replicate and BFL but not Fal - Replicate and BFL calls use your key at BYOK pricing, Fal calls use BabySea's key at standard pricing.
+
+**Same reliability**
+
+Circuit breaker, adaptive routing, failover, webhook delivery, and all 43 BSE error codes work identically for BYOK and standard generations. The `generation_is_byok` field in generation records and a BYOK badge in the credits table indicate which mode was used.
+
+**Dashboard**
+
+The BYOK page in the team dashboard shows 8 provider cards with connect, rotate, and delete actions. Credits table shows a BYOK badge for generations that used your own provider key. The cost estimate endpoint reflects BYOK pricing when your account has stored keys.
+
+---
+
+### Dashboard improvements
+
+> January 1, 2027
+
+KPI card icon backgrounds now render correctly in both light and dark themes. The credit usage progress bar now uses the semantic color palette with four tiers: green (0-50%), blue (51-70%), amber (71-90%), and red (91-100%).
+
+---
+
 ### Security hardening - medium and low findings
 
 > December 31, 2026
