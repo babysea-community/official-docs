@@ -3,7 +3,7 @@ title: 'BYOK'
 description: 'Bring your own inference provider API keys'
 ---
 
-BYOK lets you store your own inference provider API keys and route generations through your accounts. BabySea handles schema validation, failover, webhooks, and error normalization. You pay the inference provider directly.
+BYOK stores your own inference provider API keys and routes generations through your accounts. BabySea handles schema validation, failover, webhooks, and error normalization. You pay the inference provider directly.
 
 ## Access
 
@@ -17,16 +17,16 @@ BYOK is available on Starter, Pro, Scale, and Enterprise plans. Free tier accoun
 
 ## Supported inference providers
 
-| Inference provider | Validation endpoint       | Key format    |
-| ------------------ | ------------------------- | ------------- |
-| Alibaba Cloud      | `GET /api/v1/models`      | `sk-...`      |
-| Black Forest Labs  | `GET /v1/credits`         | BFL API key   |
-| BytePlus           | `GET /api/v3/models`      | Ark API key   |
-| Cloudflare         | `GET /accounts/{id}`      | API token     |
-| Fal                | `GET /v1/account/billing` | `fal_sk_...`  |
-| OpenAI             | `GET /v1/me`              | `sk-proj-...` |
-| Replicate          | `GET /v1/account`         | `r8_...`      |
-| Runway             | `GET /v1/avatars`         | `key_...`     |
+| Inference provider | Validation endpoint       | Key prefix              |
+| ------------------ | ------------------------- | ----------------------- |
+| Alibaba Cloud      | `GET /api/v1/models`      | `sk-...` or `sk-ws-...` |
+| Black Forest Labs  | `GET /v1/credits`         | `bfl_...`               |
+| BytePlus           | `GET /api/v3/models`      | `ark-...`               |
+| Cloudflare         | `GET /accounts/{id}`      | `cf-...`                |
+| Fal                | `GET /v1/account/billing` | `fal_sk_...`            |
+| OpenAI             | `GET /v1/me`              | `sk-proj-...`           |
+| Replicate          | `GET /v1/account`         | `r8_...`                |
+| Runway             | `GET /v1/avatars`         | `key_...`               |
 
 Keys are encrypted at rest with AES-256-GCM and validated against the inference provider before saving.
 
@@ -52,7 +52,7 @@ Keys are encrypted at rest with AES-256-GCM and validated against the inference 
 
 ## How routing works
 
-When a generation request hits a provider where you have a stored key, BabySea uses your key instead of the platform key. Providers without a stored key continue using BabySea's key at standard pricing.
+When a generation request targets an inference provider where you have a stored key, BabySea uses your key instead of the platform key. Inference providers without a stored key continue using BabySea's platform key at standard pricing.
 
 ```
 Request → BabySea API key auth → check for BYOK key → route to inference provider
@@ -60,22 +60,22 @@ Request → BabySea API key auth → check for BYOK key → route to inference p
                                   └── no BYOK key   → use platform key, standard pricing
 ```
 
-BYOK is per-provider. Store a key for Replicate and BFL but not Fal - Replicate and BFL calls use your key at BYOK pricing, Fal calls use the platform key at standard pricing.
+BYOK is per-provider. Store a key for Replicate and BFL but not Fal — Replicate and BFL calls use your key at BYOK pricing, Fal calls use the platform key at standard pricing.
 
 ## Pricing
 
-BYOK uses the same credit system as standard API keys. The difference is cost.
+BYOK uses the same credit system and reserve/charge/refund lifecycle as standard API keys. The difference is cost.
 
-| Output type | BYOK price       | Standard price          |
-| ----------- | ---------------- | ----------------------- |
-| Image       | $0.005 per image | $0.00–$0.14 per image   |
-| Video       | $0.01 per second | $0.005–$0.12 per second |
+| Output type | BYOK flat price  |
+| ----------- | ---------------- |
+| Image       | $0.005 per image |
+| Video       | $0.01 per second |
 
-The same reserve/charge/refund lifecycle applies. Credits are reserved before the inference provider call and refunded on failure.
+BYOK pricing ignores resolution tiers, audio surcharges, input image costs, and per-provider markup. One flat price per output type regardless of model or inference provider.
 
-## Same infrastructure
+## Infrastructure
 
-BYOK does not change how BabySea works. These features are identical for BYOK and standard generations:
+BYOK changes who pays the inference provider, not how BabySea works. These features apply to both BYOK and standard generations:
 
 - Adaptive routing and circuit breaker failover
 - HMAC-SHA256 signed webhook delivery with dead letter queue
