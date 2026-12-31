@@ -198,7 +198,7 @@ chargeCredits()  refundCredits()
 
 ### Reserve
 
-`reserveCredits()` calls the `reserve_credits` database RPC with the account ID, model, cost, and generation ID. The RPC checks the balance and deducts in a single transaction. If the balance is insufficient, no deduction occurs and the request returns `BSE2003 insufficient_credits`.
+`reserveCredits()` calls the `reserve_credits` database RPC with the account ID, model, cost, and generation ID. The RPC checks the balance and deducts in a single transaction. If the balance is insufficient, no deduction occurs and the request returns `BSE1004 insufficient_credits`.
 
 ### Charge
 
