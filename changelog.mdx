@@ -9,6 +9,38 @@ Subscribe to the [status page](https://status.babysea.ai) for incident updates.
 
 ---
 
+### Security hardening - medium and low findings
+
+> December 31, 2026
+
+This release addresses 42 findings (38 medium, 4 low) from an independent infrastructure scan. All fixes are backward-compatible; no API, SDK, or webhook payload changes are required.
+
+**Race condition and failover integrity**
+
+Video failover now sets a failover-in-progress flag before the first provider attempt, preventing early failure webhooks from refunding credits while a fallback provider is still running. Cancel race guards on OpenAI and Runway video finalization prevent concurrent completion and cancellation from both delivering output and issuing a refund. File cleanup now runs when a cancel race is lost, removing uploaded storage artifacts from the failed attempt.
+
+**Authorization and tenant isolation**
+
+File asset access is now restricted to SELECT and DELETE operations for authenticated users. API key scope enforcement now fails closed on non-wildcard entity identifiers. Bug report submission validates account ownership and membership before accepting uploads. Consent record exports are now scoped to team accounts the caller belongs to. Credit alert settings and balance check RPCs now enforce caller ownership. Team billing checkout and customer portal access now require primary owner role. Storage policies for team logos now use operation-specific rules, preventing view-only members from deleting shared images.
+
+**Authentication and session security**
+
+MFA compliance checks are now enforced across 7 table-level RLS policies and 17 RPC functions covering webhooks, analytics snapshots, activity logs, and API key management. The sign-out route now requires a POST with a same-origin CSRF nonce, preventing cross-site forced logout via GET navigation. OTP codes are no longer included in server log output.
+
+**Input validation and injection prevention**
+
+Input file validation now performs double DNS resolution before fetch, blocking SSRF through DNS rebinding. Redirect validation strips control characters and enforces origin checks. CSV table exports neutralize formula injection characters. The auth confirmation flow now uses a POST with SameSite CSRF nonce instead of a clickable GET link.
+
+**Information disclosure**
+
+Analytics snapshot functions now wrap metric calculations in exception handlers, preventing malformed provider data from surfacing internal error details. Invite tokens are redacted in server logs. Sensitive query parameters are stripped from analytics URLs before forwarding to PostHog.
+
+**Denial of service**
+
+Account field protection now uses IS DISTINCT FROM comparison, preventing null-equality bypass on the protect_account_fields trigger. Event outbox idempotency keys now include the account identifier, scoping delivery deduplication to the originating tenant.
+
+---
+
 ### New models, 3D generation, multi-input video routing, and Kling update
 
 > December 30, 2026
