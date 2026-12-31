@@ -173,15 +173,15 @@
     },
     "links": [
       {
-        "header": "GET STARTED",
+        "header": "PRODUCT",
         "items": [
+          {
+            "label": "BYOK",
+            "href": "https://babysea.ai/byok"
+          },
           {
             "label": "MCP",
             "href": "https://babysea.ai/mcp"
-          },
-          {
-            "label": "API references",
-            "href": "https://babysea.ai/api-references"
           },
           {
             "label": "Playground",
@@ -198,15 +198,36 @@
         ]
       },
       {
-        "header": "RESOURCES",
+        "header": "DEVELOPERS",
         "items": [
           {
             "label": "Docs",
             "href": "https://babysea.ai/docs"
           },
           {
+            "label": "API references",
+            "href": "https://babysea.ai/api-references"
+          },
+          {
+            "label": "SDK",
+            "href": "https://www.npmjs.com/package/babysea"
+          },
+          {
+            "label": "Open Source",
+            "href": "https://github.com/babysea-community"
+          }
+        ]
+      },
+      {
+        "header": "RESOURCES",
+        "items": [
+          {
             "label": "Comparison",
             "href": "https://babysea.ai/comparison"
+          },
+          {
+            "label": "Reliability",
+            "href": "https://babysea.ai/reliability"
           },
           {
             "label": "Pricing",
@@ -252,7 +273,7 @@
         ]
       },
       {
-        "header": "LEGAL",
+        "header": "TERMS & PRIVACY",
         "items": [
           {
             "label": "Terms of use",
