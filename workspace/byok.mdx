@@ -1,9 +1,9 @@
 ---
 title: 'BYOK'
-description: 'Bring your own inference provider API keys'
+description: 'Store and route with your own inference provider API keys'
 ---
 
-BYOK stores your own inference provider API keys and routes generations through your accounts. BabySea handles schema validation, failover, webhooks, and error normalization. You pay the inference provider directly.
+BYOK stores your own inference provider API keys and routes generations through your accounts. Schema validation, failover, webhooks, and error normalization work identically. You pay the inference provider directly.
 
 ## Access
 
@@ -34,9 +34,7 @@ Keys are encrypted at rest with AES-256-GCM and validated against the inference 
 
 <Steps>
 
-<Step title="Open the BYOK page">
-  Navigate to **BYOK** in the team sidebar.
-</Step>
+<Step title="Open the BYOK page">Go to **BYOK** in the team sidebar.</Step>
 
 <Step title="Click Connect on a provider card">
   Paste your inference provider API key. For Cloudflare, also enter your Account
@@ -71,7 +69,7 @@ BYOK uses the same credit system and reserve/charge/refund lifecycle as standard
 | Image       | $0.005 per image |
 | Video       | $0.01 per second |
 
-BYOK pricing ignores resolution tiers, audio surcharges, input image costs, and per-provider markup. One flat price per output type regardless of model or inference provider.
+Flat rate per output type. Resolution, audio, input images, and inference provider do not affect the price.
 
 ## Infrastructure
 
@@ -90,8 +88,8 @@ Click **Rotate** on a connected provider card and paste the new key. BabySea val
 
 ## Delete a key
 
-Click the delete button on a connected provider card. Generations for that inference provider fall back to BabySea's platform key at standard pricing.
+Click the delete button on a connected provider card. Generations for that inference provider revert to BabySea's platform key at standard pricing.
 
-## Identifying BYOK generations
+## BYOK generation records
 
 BYOK generations include `generation_is_byok: true` in the generation record. The credits table shows a BYOK badge next to the model name. The cost estimate endpoint reflects BYOK pricing when your account has stored keys.

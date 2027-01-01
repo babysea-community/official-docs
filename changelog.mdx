@@ -41,6 +41,34 @@ The BYOK page in the team dashboard shows 8 provider cards with connect, rotate,
 
 ---
 
+### BYOK security hardening
+
+> January 1, 2027
+
+This release addresses 8 findings from an internal security review of the BYOK provider key system. All fixes are backward-compatible; no API, SDK, or webhook payload changes are required.
+
+**Encryption enforcement**
+
+Provider key encryption now fails in production when the encryption key environment variable is not set. Previously, missing the variable caused keys to be stored as plaintext without warning. Development environments still permit plaintext for local testing.
+
+**Input validation**
+
+Cloudflare Account ID values are now validated as 32-character hex strings before use in provider API calls, preventing path traversal into unintended Cloudflare endpoints. The provider key configuration schema now restricts accepted fields to known values per provider, rejecting arbitrary JSON payloads.
+
+**Rate limiting**
+
+Provider key management actions (connect, rotate, delete) are now rate-limited to 10 operations per 15-minute window per account. Requests above the limit return an error without contacting the external provider.
+
+**Audit logging**
+
+Provider key lifecycle events (connect, rotate, disconnect, delete) now write to the activity log. Events appear in the team activity feed alongside API key, webhook, and generation events. Rotation and deletion no longer leave gaps in key history.
+
+**Performance**
+
+The per-request BYOK status check now uses a 1-minute in-memory cache, reducing one database round-trip per generation for accounts with stored keys. Cache entries are invalidated on key connect, rotate, and delete.
+
+---
+
 ### Dashboard improvements
 
 > January 1, 2027
