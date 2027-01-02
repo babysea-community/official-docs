@@ -9,27 +9,89 @@ Subscribe to the [status page](https://status.babysea.ai) for incident updates.
 
 ---
 
+### InferenceFormation hardening
+
+> January 2, 2027
+
+Security and billing hardening for InferenceFormation deployments. All fixes are backward-compatible; no API or endpoint changes are required.
+
+**Security**
+
+The Supabase service role key is no longer provisioned to customer Vercel projects. Customer runtimes communicate with the control plane exclusively through the metered webhook endpoint, which verifies a per-deployment secret generated from `gen_random_bytes(32)`.
+
+Deployment creation now holds an advisory lock during the 20-deployment limit check, preventing concurrent requests from exceeding the cap. Deployment status updates enforce a state machine: only valid transitions are accepted, and usage recording is restricted to active deployments.
+
+Server actions for redeployment and key updates now verify account ownership through RLS before performing admin-client operations.
+
+**Billing**
+
+Stripe metered billing has been removed. InferenceFormation now uses the same credit system as SDK and BYOK. Credits are deducted from the customer's plan balance at a flat rate of $0.0001 per compute second. The `credit_charged` amount is calculated before recording and stored alongside each usage record, ensuring the usage dashboard and credit ledger always agree.
+
+All credit columns across the platform now use `NUMERIC(10,4)` precision (previously `NUMERIC(10,3)`), preventing rounding errors on sub-cent charges.
+
+**Cloudflare two-variable input**
+
+Cloudflare formations now require both an API token and a 32-character hex Account ID. The deploy dialog, add key dialog, and update key dialog all validate the Account ID before submission. Key validation passes the Account ID to the Cloudflare provider check.
+
+**API key lifecycle**
+
+Each InferenceFormation deployment now receives a managed BabySea API key on creation. When a deployment is deleted, the associated API key is also deleted, keeping generation records, credit logs, and file assets tied to the account.
+
+**Dashboard**
+
+The usage card now displays 9 metrics in a 3x3 grid: Generations, Images, Video, Latency, CPU time, Duration, Peak Memory, GB-hours, and Credits charged. Credit values read directly from `credit_charged` stored in the database. Empty states show `0` instead of placeholder text.
+
+The keys page now correctly navigates to the selected deployment instead of always loading the first one.
+
+---
+
+### Documentation and marketing updates
+
+> January 2, 2027
+
+**InferenceFormation docs tab**
+
+A new InferenceFormation tab is available in the docs site with 6 pages: overview, formations, deployment, API reference, billing, and self-hosted setup.
+
+**BYOK docs tab**
+
+A new BYOK tab is available in the docs site with 4 pages: overview, supported providers, key management, and pricing.
+
+**API references**
+
+The API references page now includes an InferenceFormation tab showing the health check and inference endpoints, request/response examples, and a comparison table between the BabySea API and InferenceFormation API. The SDK tab now includes `generateAndWait` and `waitForGeneration` methods.
+
+**Marketing page**
+
+InferenceFormation now has a dedicated marketing page covering how it works, supported inference providers, formations, API shape, capabilities, a comparison table against the BabySea API, and pricing.
+
+**Discovery**
+
+InferenceFormation is now registered in `llms.txt`, `llms-full.txt`, `agent-capabilities.json`, the search route, and the AI catalog. Model count updated to 126+ across all discovery files.
+
+---
+
 ### InferenceFormation
 
 > January 2, 2027
 
-Deploy a managed inference runtime with your own inference provider API keys. Select a formation (1-8 inference providers), provide API keys, and get a dedicated endpoint powered by BabySea's gateway.
+Deploy a managed inference runtime with your own inference provider API keys. Combine any of the supported inference providers into a formation, provide API keys, and get a dedicated endpoint powered by BabySea's unified gateway. Unlimited formations across Alibaba Cloud, BFL, BytePlus, Cloudflare, Fal, OpenAI, Replicate, and Runway.
 
-**Formations**
+**How it works**
 
-Each formation is a set of inference providers. Single-provider formations route directly. Multi-provider formations include sequential failover with circuit breaker. 19 formations available: 5 single-provider, 8 two-provider, 6 three-provider.
-
-**Dashboard**
-
-The InferenceFormation page shows deployment cards with real-time Vercel status, provider key management, usage metrics, and generation logs. Up to 20 deployments per account.
+Each deployment provisions an isolated Vercel project with encrypted provider keys, a unique subdomain (`{id}.inferenceformation.babysea.tech`), and Fluid Compute with 4 GB memory. Multi-provider formations include sequential failover. Send `POST /api/v1/inference` with a model identifier and BabySea's unified input schema. The gateway handles schema validation, provider routing, polling, and error normalization.
 
 **Billing**
 
-Flat price of $0.0001 per compute second for image and video inference. Credits deducted from plan balance in real-time. Stripe metered billing tracks compute seconds for invoicing.
+Flat rate of $0.0001 per compute second for image and video inference. Credits deducted from plan balance in real time. Up to 20 deployments per account.
 
 **Self-hosted**
 
-InferenceFormation is open source under Apache 2.0. Self-hosted mode uses raw mode - send inference-provider-native input directly. The gateway handles authentication, polling, output handling, and error normalization. No metering, no connection to BabySea.
+InferenceFormation is open source under Apache 2.0. Self-hosted mode uses raw mode — send inference-provider-native input directly. The gateway handles authentication, polling, output handling, and error normalization. No metering, no connection to BabySea.
+
+**Documentation**
+
+Full documentation is available in the [InferenceFormation](/inferenceformation/overview) docs tab, including formation selection, deployment, API reference, billing, and self-hosted setup.
 
 **Plan eligibility**
 
