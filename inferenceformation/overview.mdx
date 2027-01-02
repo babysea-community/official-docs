@@ -1,0 +1,48 @@
+---
+title: 'Overview'
+description: 'Isolated inference runtimes deployed on Vercel with your own provider keys'
+---
+
+InferenceFormation deploys a managed inference runtime for your team. Each deployment creates an isolated Vercel project with encrypted provider keys, a dedicated endpoint, and credit-based billing tied to your BabySea account.
+
+## How it works
+
+1. Select a formation (provider stack)
+2. Enter API keys for each provider
+3. BabySea provisions a Vercel project with your keys
+4. Your deployment gets a subdomain endpoint
+5. Send inference requests directly to your endpoint
+6. Credits deducted per compute second from your plan balance
+
+```
+Your app → POST /api/v1/inference → InferenceFormation runtime → Provider API → Response
+                                           ↓
+                                    Meter webhook → BabySea → Credit deduction
+```
+
+## Two modes
+
+| Mode          | Deployed by       | Provider keys       | Billing                    | Schemas        |
+| :------------ | :---------------- | :------------------ | :------------------------- | :------------- |
+| Managed cloud | BabySea dashboard | Encrypted in Vercel | Credits per compute second | Full (private) |
+| Self-hosted   | You               | Your env vars       | Free                       | Stubs only     |
+
+Managed cloud includes BabySea's proprietary model schemas (126+ models) for input validation and normalization. Self-hosted uses the open-source runtime without schema validation.
+
+## What you get
+
+Each managed deployment includes:
+
+- **Dedicated endpoint**: `https://if-{id}.inferenceformation.babysea.tech`
+- **Encrypted keys**: Provider API keys stored as Vercel encrypted environment variables
+- **BabySea API key**: Managed key for credit deduction, logs, and generation records
+- **Usage tracking**: Per-generation metrics with Vercel function telemetry
+- **Sequential failover**: Multi-provider formations try the next provider on failure
+
+## Plan eligibility
+
+Available on Pro, Scale, and Enterprise plans. Maximum 20 deployments per account.
+
+## Open source
+
+The runtime is open source under Apache 2.0: [babysea-community/inferenceformation](https://github.com/babysea-community/inferenceformation).

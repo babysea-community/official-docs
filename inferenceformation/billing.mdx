@@ -1,0 +1,74 @@
+---
+title: 'Billing'
+description: 'Credit deduction and cost tracking for InferenceFormation'
+---
+
+InferenceFormation uses the same credit system as the BabySea API and BYOK. Credits are deducted from your plan balance per generation.
+
+## Pricing
+
+Credits deducted per compute second at **$0.0001/s**.
+
+```
+credit_amount = ceil(latency_ms / 1000) × $0.0001
+```
+
+| Generation       | Latency | Credit charge |
+| :--------------- | :------ | :------------ |
+| Image (fast)     | ~5s     | $0.0005       |
+| Image (standard) | ~25s    | $0.0025       |
+| Video (short)    | ~30s    | $0.0030       |
+| Video (standard) | ~120s   | $0.0120       |
+| Video (long)     | ~250s   | $0.0250       |
+
+## Billing comparison
+
+| Product            | Unit                                    | Rate                                 |
+| :----------------- | :-------------------------------------- | :----------------------------------- |
+| BabySea API        | Per generation (model-specific pricing) | Varies by model                      |
+| BYOK               | Per generation (flat rate)              | $0.005/image, $0.01/video per second |
+| InferenceFormation | Per compute second                      | $0.0001/s                            |
+
+## How credits flow
+
+```
+Runtime measures latency → Meter webhook → BabySea control plane
+                                                ↓
+                                    1. Record usage (with credit_charged)
+                                    2. Reserve credits
+                                    3. Charge credits
+                                    4. Insert generation record
+                                    5. Log API key usage
+```
+
+1. The runtime measures wall-clock time for each generation
+2. On success, fires a webhook to the BabySea control plane
+3. The control plane calculates the credit amount: `ceil(latencyMs / 1000) × 0.0001`
+4. Credits are reserved then charged against your plan balance
+5. The generation appears in your dashboard alongside API and BYOK generations
+
+## Usage tracking
+
+The deployment detail page shows a usage card with these metrics:
+
+| Metric                 | Source                              |
+| :--------------------- | :---------------------------------- |
+| Generations            | Usage record count                  |
+| Images                 | Count by media type                 |
+| Video (seconds)        | Sum of duration                     |
+| Total latency (ms)     | Sum of runtime latency              |
+| CPU time (ms)          | Vercel metrics (backfilled by cron) |
+| Function duration (ms) | Vercel metrics (backfilled by cron) |
+| Peak memory (MB)       | Vercel metrics (backfilled by cron) |
+| GB-hours               | Vercel metrics (backfilled by cron) |
+| Credits charged        | Sum from credit ledger              |
+
+Vercel metrics are backfilled by a cron job after each generation. A loading indicator shows while metrics are pending.
+
+## Credit precision
+
+Credit amounts use 4 decimal places (`NUMERIC(10,4)`). The credit charge stored on each usage record matches the credit ledger exactly.
+
+## Managed API key
+
+Each deployment gets a BabySea API key created automatically. This key ties IF generation data to your account — credits, logs, and generation records appear in your dashboard. The key is labeled "Managed by InferenceFormation" and is deleted when the deployment is removed.

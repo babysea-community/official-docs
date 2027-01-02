@@ -1,0 +1,47 @@
+---
+title: 'Manage keys'
+description: 'Connect, rotate, and delete inference provider keys'
+---
+
+## Connect a key
+
+<Steps>
+
+<Step title="Open the BYOK page">Go to **BYOK** in the team sidebar.</Step>
+
+<Step title="Click Connect on a provider card">
+  Paste your inference provider API key. For Cloudflare, also enter your Account
+  ID.
+</Step>
+
+<Step title="Save">
+  BabySea pings the provider to verify the key, encrypts it, and stores it.
+  Invalid keys are rejected before saving.
+</Step>
+
+</Steps>
+
+## Rotate a key
+
+Click **Rotate** on a connected provider card and paste the new key. BabySea validates the new key before replacing the old one. The old key is deleted immediately — there is no grace period.
+
+## Delete a key
+
+Click the delete button on a connected provider card. Generations for that provider revert to BabySea's platform key at standard pricing.
+
+## Provider card states
+
+| State         | Description                                              |
+| :------------ | :------------------------------------------------------- |
+| Not connected | Gray card, **Connect** button                            |
+| Connected     | Provider card shows key prefix and connected date        |
+| Validating    | Loading state while BabySea pings the provider           |
+| Error         | Red error with specific message (e.g. "Invalid API key") |
+
+## Limits
+
+| Limit                     | Value                    |
+| :------------------------ | :----------------------- |
+| Providers per account     | 8 (one key per provider) |
+| Key operations per 15 min | 10                       |
+| Key validation timeout    | 10 seconds               |

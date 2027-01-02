@@ -1,0 +1,143 @@
+---
+title: 'API'
+description: 'InferenceFormation endpoint reference'
+---
+
+Base URL: `https://{subdomain}.inferenceformation.babysea.tech`
+
+InferenceFormation exposes 2 endpoints. No authentication header required — each deployment is an isolated project with provider keys in encrypted environment variables.
+
+## Health check
+
+```
+GET /api/v1/health
+```
+
+Returns the deployment health status.
+
+```json
+{
+  "status": "healthy",
+  "service": "inferenceformation",
+  "timestamp": "2027-01-02T15:32:15.000Z"
+}
+```
+
+## Generate content
+
+```
+POST /api/v1/inference
+```
+
+Generate an image or video. The model is specified in the request body, not the URL path.
+
+### Request
+
+```bash
+curl https://if-2d1ae02b.inferenceformation.babysea.tech/api/v1/inference \
+  --request POST \
+  --header "Content-Type: application/json" \
+  --data '{
+    "model": "runway/gen-4-image",
+    "input": {
+      "generation_prompt": "A baby seal swimming in arctic water",
+      "generation_ratio": "16:9"
+    }
+  }'
+```
+
+### Request body
+
+| Field                             | Type     | Required | Description                                                      |
+| :-------------------------------- | :------- | :------- | :--------------------------------------------------------------- |
+| `model`                           | string   | Yes      | Model identifier (e.g. `runway/gen-4-image`, `bfl/flux-3-image`) |
+| `input`                           | object   | Yes      | Generation input using BabySea's unified schema                  |
+| `input.generation_prompt`         | string   | Yes      | Text prompt                                                      |
+| `input.generation_ratio`          | string   | Yes      | Aspect ratio (`1:1`, `16:9`, `9:16`, etc.)                       |
+| `input.generation_output_format`  | string   | No       | Output format (`png`, `jpg`, `mp4`)                              |
+| `input.generation_input_file`     | string[] | No       | Input image or video URLs                                        |
+| `input.generation_duration`       | number   | No       | Video duration in seconds                                        |
+| `input.generation_resolution`     | string   | No       | Resolution preset (`720p`, `1080p`)                              |
+| `input.generation_generate_audio` | boolean  | No       | Generate audio (video models)                                    |
+| `input.generation_seed`           | number   | No       | Seed for reproducibility                                         |
+| `provider_order`                  | string   | No       | Comma-separated provider preference                              |
+| `output_format`                   | string   | No       | Override output format                                           |
+
+### Success response
+
+```json
+{
+  "status": "success",
+  "data": {
+    "generationId": "d982da49-99b2-482f-bcef-457ee2dfa103",
+    "status": "succeeded",
+    "provider": "runway",
+    "outputs": [
+      {
+        "url": "https://provider-cdn.example.com/output.png",
+        "contentType": "image/png"
+      }
+    ],
+    "latencyMs": 24505
+  }
+}
+```
+
+### Error response
+
+```json
+{
+  "status": "error",
+  "data": {
+    "generationId": "uuid",
+    "status": "failed",
+    "provider": "",
+    "outputs": [],
+    "error": {
+      "code": "BSE5001",
+      "message": "All providers failed: runway: 400 ..."
+    },
+    "latencyMs": 150
+  }
+}
+```
+
+### Error codes
+
+| Code      | Description                                         |
+| :-------- | :-------------------------------------------------- |
+| `BSE2001` | Input validation failed                             |
+| `BSE2002` | Unknown model                                       |
+| `BSE5001` | All providers failed (includes per-provider errors) |
+
+### Raw mode (self-hosted)
+
+Self-hosted deployments support raw mode. Send provider-native input directly, bypassing schema validation.
+
+```bash
+curl -X POST http://localhost:4000/api/v1/inference \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "flux-schnell",
+    "provider": "replicate",
+    "provider_model_id": "black-forest-labs/flux-schnell",
+    "input": {
+      "prompt": "a cat in space",
+      "aspect_ratio": "1:1",
+      "output_format": "png"
+    }
+  }'
+```
+
+## BabySea API comparison
+
+| Feature            | BabySea API                        | InferenceFormation                     |
+| :----------------- | :--------------------------------- | :------------------------------------- |
+| Base URL           | `api.us.babysea.ai`                | `{id}.inferenceformation.babysea.tech` |
+| Auth               | `Authorization: Bearer API_KEY`    | None (isolated project)                |
+| Generate           | `POST /v1/generate/{type}/{model}` | `POST /api/v1/inference`               |
+| Model              | In URL path                        | In request body                        |
+| Endpoints          | 17                                 | 2                                      |
+| Storage            | Supabase Storage URLs              | Provider URLs (passthrough)            |
+| Billing            | Credits per model pricing          | Credits per compute second             |
+| Content management | List, get, cancel, delete          | Via BabySea dashboard                  |

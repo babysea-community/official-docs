@@ -1,0 +1,67 @@
+---
+title: 'Deploy'
+description: 'Create and manage inference deployments'
+---
+
+## Create a deployment
+
+1. Open **InferenceFormation** in the team dashboard sidebar
+2. Click **Deploy formation**
+3. Select a formation from the dropdown
+4. Enter API keys for each provider in the formation
+5. For Cloudflare formations, enter both the API token and Account ID
+6. Click **Deploy**
+
+BabySea provisions a Vercel project, sets encrypted environment variables, assigns a subdomain, and triggers the first build. Deployment takes 2-5 minutes.
+
+## Deployment lifecycle
+
+| Status         | Description                                      |
+| :------------- | :----------------------------------------------- |
+| `pending`      | Deployment record created, awaiting provisioning |
+| `provisioning` | Vercel project being created and configured      |
+| `active`       | Endpoint is live and accepting requests          |
+| `failed`       | Provisioning or deployment failed                |
+| `removing`     | Cleanup in progress                              |
+| `removed`      | Deployment deleted                               |
+
+## Manage provider keys
+
+Open a deployment and click **Environment** to manage provider keys.
+
+- **Add key**: Add a new provider to the deployment (maximum 8 per deployment)
+- **Update key**: Replace an existing key with a new one
+- **Cloudflare**: Both API token and Account ID fields appear automatically
+
+Each key change triggers a redeployment. Keys are validated against live provider endpoints before saving.
+
+## Redeploy
+
+Click **Redeploy** on the deployment detail page to trigger a fresh Vercel build without changing keys. Use this after BabySea pushes runtime or schema updates.
+
+## Delete a deployment
+
+Click **Delete** on the deployment card. This:
+
+1. Deletes the Vercel project and all its deployments
+2. Removes the managed BabySea API key
+3. Deletes the deployment record and usage history
+
+Deletion is permanent. Provider keys stored as Vercel environment variables are destroyed with the project.
+
+## Limits
+
+| Limit                   | Value                |
+| :---------------------- | :------------------- |
+| Deployments per account | 20                   |
+| Keys per deployment     | 8 (one per provider) |
+| Max function duration   | 800 seconds          |
+| Function memory         | 4 GB                 |
+
+## Access control
+
+| Role          | Permissions                            |
+| :------------ | :------------------------------------- |
+| Primary owner | Create, delete, redeploy, manage keys  |
+| Owner         | Create, delete, redeploy, manage keys  |
+| Member        | View deployments and usage (read-only) |

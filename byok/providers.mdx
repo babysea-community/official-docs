@@ -1,0 +1,45 @@
+---
+title: 'Providers'
+description: 'Supported inference providers and key formats'
+---
+
+BabySea validates each key against the provider's live endpoint before saving. Invalid keys are rejected with a specific error.
+
+## Supported providers
+
+| Provider          | Validation endpoint       | Key format                          |
+| :---------------- | :------------------------ | :---------------------------------- |
+| Alibaba Cloud     | `GET /api/v1/models`      | `sk-...` or `sk-ws-...`             |
+| Black Forest Labs | `GET /v1/credits`         | `bfl_...`                           |
+| BytePlus          | `GET /api/v3/models`      | `ark-...`                           |
+| Cloudflare        | `GET /accounts/{id}`      | `cfut_...` + 32-char hex Account ID |
+| Fal               | `GET /v1/account/billing` | `fal_sk_...`                        |
+| OpenAI            | `GET /v1/me`              | `sk-proj-...`                       |
+| Replicate         | `GET /v1/account`         | `r8_...`                            |
+| Runway            | `GET /v1/avatars`         | `key_...`                           |
+
+## Key encryption
+
+Keys are encrypted at rest with AES-256-GCM. BabySea stores:
+
+- The encrypted key blob (in a private schema)
+- A key prefix for display (e.g. `r8_abc..`)
+- A boolean indicating which providers have keys configured
+
+Raw keys are never logged, never returned in API responses, and never stored in plaintext.
+
+## Cloudflare
+
+Cloudflare requires both an **API token** and an **Account ID**. The Account ID is a 32-character hex string found in the Cloudflare dashboard under Workers & Pages.
+
+## Provider availability
+
+Not all models are available on all providers. When a model is available on multiple providers and you have BYOK keys for some but not all:
+
+- Providers with your key: BYOK pricing
+- Providers without your key: standard pricing
+- The routing engine respects your `generation_provider_order` preference
+
+## Rate limits
+
+Key management operations (connect, rotate, delete) are rate-limited to 10 operations per 15 minutes per account.

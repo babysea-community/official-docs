@@ -1,0 +1,44 @@
+---
+title: 'Overview'
+description: 'Route generations through your own inference provider accounts'
+---
+
+BYOK (Bring Your Own Key) stores your inference provider API keys and routes generations through your accounts. You pay the inference provider directly. BabySea charges a flat platform fee per generation.
+
+## How it works
+
+1. Connect your inference provider API keys in the dashboard
+2. BabySea encrypts and stores them (AES-256-GCM)
+3. When a generation targets a provider with your key, BabySea uses it
+4. Providers without your key continue using BabySea's platform key
+
+```
+Request → BabySea API key auth → check for BYOK key → route to inference provider
+                                  ├── BYOK key found → your key, BYOK pricing
+                                  └── no BYOK key   → platform key, standard pricing
+```
+
+BYOK is per-provider. Connect keys for Replicate and BFL but not Fal — Replicate and BFL use your key at BYOK pricing, Fal uses the platform key at standard pricing.
+
+## What stays the same
+
+BYOK changes who pays the inference provider, not how BabySea works:
+
+- Adaptive routing and circuit breaker failover
+- HMAC-SHA256 signed webhook delivery with dead letter queue
+- 43 typed BSE error codes
+- 126+ unified model schemas with validation
+- Execution metrics, latency percentiles, and cost tracking
+- API key scopes, IP allowlists, and MFA enforcement
+
+## Plan eligibility
+
+Available on Starter, Pro, Scale, and Enterprise plans. Free tier accounts can view provider cards but cannot connect keys.
+
+## Access control
+
+| Role          | View | Connect | Rotate | Delete |
+| :------------ | :--: | :-----: | :----: | :----: |
+| Primary owner | Yes  |   Yes   |  Yes   |  Yes   |
+| Owner         | Yes  |   Yes   |  Yes   |  Yes   |
+| Member        | Yes  |   No    |   No   |   No   |

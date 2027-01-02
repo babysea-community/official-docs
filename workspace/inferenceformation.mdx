@@ -3,76 +3,41 @@ title: 'InferenceFormation'
 description: 'Deploy a managed inference runtime with your own provider keys'
 ---
 
-InferenceFormation deploys an isolated inference runtime on Vercel with your own inference provider API keys. Each deployment gets a dedicated endpoint that handles authentication, request dispatch, async polling, output handling, and error normalization.
+InferenceFormation deploys an isolated inference runtime on Vercel with your own inference provider API keys. Each deployment gets a dedicated endpoint, sequential failover, and credit-based billing.
 
-## Formations
+<Card
+  title="InferenceFormation docs"
+  icon="server"
+  href="/inferenceformation/overview"
+>
+  Full documentation: formations, deployment, API reference, billing, and
+  self-hosted guide.
+</Card>
 
-A formation is a set of inference providers. The gateway resolves which providers to try per model: the intersection of the model's registered providers and the formation's configured keys.
+## Quick reference
 
-| Type            | Count | Failover                        |
-| :-------------- | :---- | :------------------------------ |
-| Single-provider | 5     | None                            |
-| Two-provider    | 8     | Sequential with circuit breaker |
-| Three-provider  | 6     | Sequential with circuit breaker |
-
-Single-provider formations route directly. Multi-provider formations try providers in sequence - when the first fails or times out, the runtime tries the next.
+|                 |                                                                                                 |
+| :-------------- | :---------------------------------------------------------------------------------------------- |
+| **Endpoint**    | `https://if-{id}.inferenceformation.babysea.tech/api/v1/inference`                              |
+| **Billing**     | Credits at $0.0001 per compute second                                                           |
+| **Plans**       | Pro, Scale, Enterprise                                                                          |
+| **Limit**       | 20 deployments per account                                                                      |
+| **Formations**  | 22 (8 single-provider + 14 multi-provider)                                                      |
+| **Open source** | [babysea-community/inferenceformation](https://github.com/babysea-community/inferenceformation) |
 
 ## Deploy a formation
 
 1. Open the InferenceFormation page in the team dashboard
 2. Click **Deploy formation**
-3. Select a formation from the dropdown
-4. Enter API keys for each inference provider in the formation
-5. Click **Deploy**
+3. Select a formation and enter provider keys
+4. Click **Deploy**
 
-Keys are encrypted as Vercel environment variables. BabySea does not store raw keys - only which providers have keys configured.
+Keys are encrypted as Vercel environment variables. BabySea does not store raw keys.
 
 ## Manage keys
 
-Each deployment has an **Environment** page for managing inference provider keys. Add, update, or remove keys - each change triggers a redeployment. Maximum 8 keys per deployment (1 per inference provider).
+Each deployment has an **Environment** page. Add, update, or remove provider keys — each change triggers a redeployment. Maximum 8 keys per deployment.
 
 ## Usage and metrics
 
-The deployment detail page shows:
-
-- **Usage card**: 9 metrics in a 3x3 grid - function time, CPU time, memory, GB-hours, total latency, duration, invocations, data transfer, and cost
-- **Generation table**: sortable rows with model, provider, media type, output count, duration, resolution, latency, and Vercel metrics
-- **Deployment status**: real-time badge polling Vercel deployment state
-
-## Billing
-
-Flat price of $0.0001 per compute second for image and video inference. Credits deducted from plan balance in real-time. Stripe metered billing reports compute seconds at period end.
-
-| Meter | Event name                            | Unit            |
-| :---- | :------------------------------------ | :-------------- |
-| Image | `inferenceformation_image_generation` | Compute seconds |
-| Video | `inferenceformation_video_generation` | Compute seconds |
-
-## Raw mode (self-hosted)
-
-Self-hosted InferenceFormation uses raw mode. Send inference-provider-native input directly:
-
-```bash
-curl -X POST http://localhost:4000/api/v1/inference \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "flux-schnell",
-    "provider": "replicate",
-    "provider_model_id": "black-forest-labs/flux-schnell",
-    "input": {
-      "prompt": "a cat in space",
-      "aspect_ratio": "1:1",
-      "output_format": "png"
-    }
-  }'
-```
-
-Raw mode handles authentication, request dispatch, async polling, output handling, and error normalization. No schema validation, no input translation, no metering.
-
-## Plan eligibility
-
-InferenceFormation is available on Pro, Scale, and Enterprise plans.
-
-## Open source
-
-The runtime is open source under Apache 2.0. Repository: [babysea-community/inferenceformation](https://github.com/babysea-community/inferenceformation).
+The deployment detail page shows generation count, credit charges, latency, CPU time, memory usage, and Vercel function metrics. Vercel metrics are backfilled by a cron job after each generation.

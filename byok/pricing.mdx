@@ -1,0 +1,51 @@
+---
+title: 'Pricing'
+description: 'BYOK flat-rate credit pricing'
+---
+
+BYOK uses the same credit system and reserve/charge/refund lifecycle as standard API keys. The difference is cost — BYOK uses a flat rate per output type instead of per-model pricing.
+
+## Rates
+
+| Output type | BYOK price                   |
+| :---------- | :--------------------------- |
+| Image       | $0.005 per image             |
+| Video       | $0.01 per second of duration |
+
+Flat rate per output type. Resolution, audio, input images, and provider do not affect the price.
+
+## Comparison with standard pricing
+
+| Factor            | Standard                  | BYOK                      |
+| :---------------- | :------------------------ | :------------------------ |
+| Who pays provider | BabySea                   | You                       |
+| Credit pricing    | Per-model (varies)        | Flat rate                 |
+| Image cost        | $0.005 – $0.200+          | $0.005                    |
+| Video cost        | $0.01 – $0.10+/s          | $0.01/s                   |
+| Credit lifecycle  | Reserve → charge → refund | Reserve → charge → refund |
+
+## How credits flow
+
+```
+Generation request
+  ↓
+Reserve credits (BYOK rate)
+  ↓
+Route to provider (your key)
+  ↓
+On success → Charge credits
+On failure → Refund credits
+On cancel  → Refund credits
+```
+
+## Generation records
+
+BYOK generations include `generation_is_byok: true` in the generation record. The credits table shows a **BYOK** badge next to the model name. The cost estimate endpoint (`/v1/estimate/{model}`) reflects BYOK pricing when your account has stored keys for the target provider.
+
+## Mixed routing
+
+When some providers have BYOK keys and others don't, each generation is priced based on the provider that fulfilled it:
+
+- Provider with your key → BYOK flat rate
+- Provider with platform key → standard per-model rate
+- Failover between BYOK and platform providers prices each attempt separately

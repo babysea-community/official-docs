@@ -1,0 +1,87 @@
+---
+title: 'Self-hosted'
+description: 'Deploy InferenceFormation on your own infrastructure'
+---
+
+The InferenceFormation runtime is open source. Deploy it on your own Vercel account, or any platform that runs Next.js.
+
+## Repository
+
+[babysea-community/inferenceformation](https://github.com/babysea-community/inferenceformation) — Apache 2.0
+
+## Quick start
+
+```bash
+git clone https://github.com/babysea-community/inferenceformation.git
+cd inferenceformation
+pnpm install
+```
+
+Set environment variables for your providers:
+
+```bash
+# .env.local
+REPLICATE_API_TOKEN=r8_...
+FAL_KEY=fal_sk_...
+# Add any providers you want to use
+```
+
+Start the dev server:
+
+```bash
+pnpm dev
+```
+
+Generate an image:
+
+```bash
+curl http://localhost:3000/api/v1/inference \
+  --request POST \
+  --header "Content-Type: application/json" \
+  --data '{
+    "model": "replicate/flux-schnell",
+    "input": {
+      "generation_prompt": "A baby seal swimming in arctic water",
+      "generation_ratio": "16:9"
+    }
+  }'
+```
+
+## Differences from managed cloud
+
+| Feature  | Managed cloud                      | Self-hosted                 |
+| :------- | :--------------------------------- | :-------------------------- |
+| Schemas  | Full (126+ models with validation) | Stubs only                  |
+| Billing  | Credits per compute second         | None                        |
+| Storage  | Provider URLs (passthrough)        | Provider URLs (passthrough) |
+| Metering | Webhook to BabySea                 | None                        |
+| API key  | Managed BabySea key                | None                        |
+| Updates  | Automatic via BabySea              | Manual git pull             |
+
+## Schema availability
+
+BabySea's proprietary model schemas (`@babysea/inference-schemas`) are not available for self-hosted deployments. The runtime falls back to stub schemas which skip input validation and normalization.
+
+Self-hosted deployments can still use **raw mode** — send provider-native input directly with the `provider` and `provider_model_id` fields.
+
+## Deploy to Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/babysea-community/inferenceformation)
+
+Set your provider API keys as environment variables in the Vercel project settings.
+
+## Environment variables
+
+| Variable                | Required | Description                                 |
+| :---------------------- | :------- | :------------------------------------------ |
+| `REPLICATE_API_TOKEN`   | No       | Replicate API key                           |
+| `FAL_KEY`               | No       | Fal API key                                 |
+| `BFL_API_KEY`           | No       | Black Forest Labs API key                   |
+| `RUNWAYML_API_SECRET`   | No       | Runway API key                              |
+| `OPENAI_API_KEY`        | No       | OpenAI API key                              |
+| `ARK_API_KEY`           | No       | BytePlus API key                            |
+| `CLOUDFLARE_API_TOKEN`  | No       | Cloudflare API token                        |
+| `CLOUDFLARE_ACCOUNT_ID` | No       | Cloudflare Account ID (required with token) |
+| `DASHSCOPE_API_KEY`     | No       | Alibaba Cloud API key                       |
+
+At least one provider key is required. The runtime uses whatever providers have keys configured.

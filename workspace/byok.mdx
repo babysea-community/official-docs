@@ -3,93 +3,43 @@ title: 'BYOK'
 description: 'Store and route with your own inference provider API keys'
 ---
 
-BYOK stores your own inference provider API keys and routes generations through your accounts. Schema validation, failover, webhooks, and error normalization work identically. You pay the inference provider directly.
+BYOK stores your inference provider API keys and routes generations through your accounts. Schema validation, failover, webhooks, and error normalization work identically. You pay the inference provider directly.
 
-## Access
+<Card title="BYOK docs" icon="key" href="/byok/overview">
+  Full documentation: providers, key management, and pricing.
+</Card>
 
-| Role            | Can view | Can connect | Can rotate | Can delete |
-| --------------- | :------: | :---------: | :--------: | :--------: |
-| `primary-owner` |   Yes    |     Yes     |    Yes     |    Yes     |
-| `owner`         |   Yes    |     Yes     |    Yes     |    Yes     |
-| `member`        |   Yes    |     No      |     No     |     No     |
+## Quick reference
 
-BYOK is available on Starter, Pro, Scale, and Enterprise plans. Free tier accounts can view provider cards but cannot connect keys.
-
-## Supported inference providers
-
-| Inference provider | Validation endpoint       | Key prefix              |
-| ------------------ | ------------------------- | ----------------------- |
-| Alibaba Cloud      | `GET /api/v1/models`      | `sk-...` or `sk-ws-...` |
-| Black Forest Labs  | `GET /v1/credits`         | `bfl_...`               |
-| BytePlus           | `GET /api/v3/models`      | `ark-...`               |
-| Cloudflare         | `GET /accounts/{id}`      | `cf-...`                |
-| Fal                | `GET /v1/account/billing` | `fal_sk_...`            |
-| OpenAI             | `GET /v1/me`              | `sk-proj-...`           |
-| Replicate          | `GET /v1/account`         | `r8_...`                |
-| Runway             | `GET /v1/avatars`         | `key_...`               |
-
-Keys are encrypted at rest with AES-256-GCM and validated against the inference provider before saving.
+|                   |                                                                          |
+| :---------------- | :----------------------------------------------------------------------- |
+| **Providers**     | Alibaba Cloud, BFL, BytePlus, Cloudflare, Fal, OpenAI, Replicate, Runway |
+| **Image pricing** | $0.005 per image (flat)                                                  |
+| **Video pricing** | $0.01 per second (flat)                                                  |
+| **Plans**         | Starter, Pro, Scale, Enterprise                                          |
+| **Encryption**    | AES-256-GCM at rest                                                      |
 
 ## Connect a key
 
-<Steps>
-
-<Step title="Open the BYOK page">Go to **BYOK** in the team sidebar.</Step>
-
-<Step title="Click Connect on a provider card">
-  Paste your inference provider API key. For Cloudflare, also enter your Account
-  ID.
-</Step>
-
-<Step title="Save">
-  BabySea pings the inference provider to verify the key, encrypts it, and
-  stores it. Invalid keys are rejected before saving.
-</Step>
-
-</Steps>
+1. Open **BYOK** in the team sidebar
+2. Click **Connect** on a provider card
+3. Paste your API key (Cloudflare also requires Account ID)
+4. BabySea validates, encrypts, and stores the key
 
 ## How routing works
 
-When a generation request targets an inference provider where you have a stored key, BabySea uses your key instead of the platform key. Inference providers without a stored key continue using BabySea's platform key at standard pricing.
-
 ```
-Request → BabySea API key auth → check for BYOK key → route to inference provider
-                                  ├── BYOK key found → use your key, BYOK pricing
-                                  └── no BYOK key   → use platform key, standard pricing
+Request → check for BYOK key → route to inference provider
+           ├── BYOK key found → your key, BYOK pricing
+           └── no BYOK key   → platform key, standard pricing
 ```
 
-BYOK is per-provider. Store a key for Replicate and BFL but not Fal — Replicate and BFL calls use your key at BYOK pricing, Fal calls use the platform key at standard pricing.
+BYOK is per-provider. Mix BYOK and platform keys across providers.
 
-## Pricing
+## Access control
 
-BYOK uses the same credit system and reserve/charge/refund lifecycle as standard API keys. The difference is cost.
-
-| Output type | BYOK flat price  |
-| ----------- | ---------------- |
-| Image       | $0.005 per image |
-| Video       | $0.01 per second |
-
-Flat rate per output type. Resolution, audio, input images, and inference provider do not affect the price.
-
-## Infrastructure
-
-BYOK changes who pays the inference provider, not how BabySea works. These features apply to both BYOK and standard generations:
-
-- Adaptive routing and circuit breaker failover
-- HMAC-SHA256 signed webhook delivery with dead letter queue
-- 43 typed BSE error codes
-- 100+ unified model schemas
-- Execution metrics, latency percentiles, and cost tracking
-- API key scopes, IP allowlists, and MFA enforcement
-
-## Rotate a key
-
-Click **Rotate** on a connected provider card and paste the new key. BabySea validates the new key before replacing the old one. The old key is deleted immediately.
-
-## Delete a key
-
-Click the delete button on a connected provider card. Generations for that inference provider revert to BabySea's platform key at standard pricing.
-
-## BYOK generation records
-
-BYOK generations include `generation_is_byok: true` in the generation record. The credits table shows a BYOK badge next to the model name. The cost estimate endpoint reflects BYOK pricing when your account has stored keys.
+| Role          | View | Connect | Rotate | Delete |
+| :------------ | :--: | :-----: | :----: | :----: |
+| Primary owner | Yes  |   Yes   |  Yes   |  Yes   |
+| Owner         | Yes  |   Yes   |  Yes   |  Yes   |
+| Member        | Yes  |   No    |   No   |   No   |

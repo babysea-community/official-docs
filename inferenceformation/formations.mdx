@@ -1,0 +1,81 @@
+---
+title: 'Formations'
+description: 'Provider stacks available for deployment'
+---
+
+A formation is a set of inference providers. The runtime resolves which provider to use per request: the intersection of the model's registered providers and the formation's configured keys.
+
+## Single-provider formations
+
+Direct routing. No failover.
+
+| Formation      | Media types  |
+| :------------- | :----------- |
+| `alibabacloud` | Image        |
+| `bfl`          | Image        |
+| `byteplus`     | Image, Video |
+| `cloudflare`   | Image        |
+| `fal`          | Image, Video |
+| `openai`       | Image        |
+| `replicate`    | Image, Video |
+| `runway`       | Image, Video |
+
+## Multi-provider formations
+
+Sequential failover. When the first provider fails or times out, the runtime tries the next.
+
+### Two-provider
+
+| Formation                | Media types  |
+| :----------------------- | :----------- |
+| `alibabacloud-fal`       | Image        |
+| `alibabacloud-replicate` | Image        |
+| `bfl-fal`                | Image        |
+| `bfl-replicate`          | Image        |
+| `byteplus-replicate`     | Image, Video |
+| `openai-replicate`       | Image, Video |
+| `replicate-fal`          | Image, Video |
+| `runway-replicate`       | Image, Video |
+
+### Three-provider
+
+| Formation                    | Media types  |
+| :--------------------------- | :----------- |
+| `alibabacloud-replicate-fal` | Image        |
+| `bfl-replicate-cloudflare`   | Image        |
+| `bfl-replicate-fal`          | Image        |
+| `byteplus-replicate-fal`     | Image, Video |
+| `openai-replicate-fal`       | Image, Video |
+| `replicate-fal-cloudflare`   | Image        |
+
+## Failover behavior
+
+Multi-provider formations try providers in order. If the first provider returns an error or times out, the runtime moves to the next. The response includes the provider that fulfilled the request.
+
+```json
+{
+  "status": "success",
+  "data": {
+    "provider": "fal",
+    "outputs": [{ "url": "...", "contentType": "image/png" }],
+    "latencyMs": 12450
+  }
+}
+```
+
+## Provider keys
+
+Each provider requires one API key. Cloudflare requires both an API token and an Account ID.
+
+| Provider          | Env variable                                     | Key format               |
+| :---------------- | :----------------------------------------------- | :----------------------- |
+| Alibaba Cloud     | `DASHSCOPE_API_KEY`                              | `sk-...`                 |
+| Black Forest Labs | `BFL_API_KEY`                                    | `bfl_...`                |
+| BytePlus          | `ARK_API_KEY`                                    | `ark-...`                |
+| Cloudflare        | `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` | `cfut_...` + 32-char hex |
+| Fal               | `FAL_KEY`                                        | `fal_sk_...`             |
+| OpenAI            | `OPENAI_API_KEY`                                 | `sk-proj-...`            |
+| Replicate         | `REPLICATE_API_TOKEN`                            | `r8_...`                 |
+| Runway            | `RUNWAYML_API_SECRET`                            | `key_...`                |
+
+Keys are validated against live provider endpoints before deployment. Invalid keys are rejected with a specific error per provider.

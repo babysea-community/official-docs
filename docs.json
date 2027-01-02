@@ -12,13 +12,13 @@
     "global": {
       "anchors": [
         {
-          "anchor": "API references",
+          "anchor": "API reference",
           "icon": "file-code",
           "color": {
             "light": "#52a9ff",
             "dark": "#1a5fb4"
           },
-          "href": "https://babysea.ai/api-references"
+          "href": "https://babysea.ai/api-reference"
         },
         {
           "anchor": "Playground",
@@ -76,6 +76,40 @@
             "icon": "diagram-project",
             "pages": [
               "architecture/reliability"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "BYOK",
+        "icon": "key",
+        "groups": [
+          {
+            "group": "Bring Your Own Key",
+            "icon": "key",
+            "pages": [
+              "byok/overview",
+              "byok/providers",
+              "byok/manage-keys",
+              "byok/pricing"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "InferenceFormation",
+        "icon": "server",
+        "groups": [
+          {
+            "group": "InferenceFormation",
+            "icon": "server",
+            "pages": [
+              "inferenceformation/overview",
+              "inferenceformation/formations",
+              "inferenceformation/deploy",
+              "inferenceformation/api",
+              "inferenceformation/billing",
+              "inferenceformation/self-hosted"
             ]
           }
         ]
@@ -210,8 +244,8 @@
             "href": "https://babysea.ai/docs"
           },
           {
-            "label": "API references",
-            "href": "https://babysea.ai/api-references"
+            "label": "API reference",
+            "href": "https://babysea.ai/api-reference"
           },
           {
             "label": "SDK",
