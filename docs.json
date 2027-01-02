@@ -53,6 +53,7 @@
               "workspace/metrics",
               "workspace/api-keys",
               "workspace/byok",
+              "workspace/inferenceformation",
               "workspace/webhook",
               "workspace/logs",
               "workspace/credits",
@@ -178,6 +179,10 @@
           {
             "label": "BYOK",
             "href": "https://babysea.ai/byok"
+          },
+          {
+            "label": "InferenceFormation",
+            "href": "https://babysea.ai/inferenceformation"
           },
           {
             "label": "MCP",

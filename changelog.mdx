@@ -9,6 +9,34 @@ Subscribe to the [status page](https://status.babysea.ai) for incident updates.
 
 ---
 
+### InferenceFormation
+
+> January 2, 2027
+
+Deploy a managed inference runtime with your own inference provider API keys. Select a formation (1-8 inference providers), provide API keys, and get a dedicated endpoint powered by BabySea's gateway.
+
+**Formations**
+
+Each formation is a set of inference providers. Single-provider formations route directly. Multi-provider formations include sequential failover with circuit breaker. 19 formations available: 5 single-provider, 8 two-provider, 6 three-provider.
+
+**Dashboard**
+
+The InferenceFormation page shows deployment cards with real-time Vercel status, provider key management, usage metrics, and generation logs. Up to 20 deployments per account.
+
+**Billing**
+
+Flat price of $0.0001 per compute second for image and video inference. Credits deducted from plan balance in real-time. Stripe metered billing tracks compute seconds for invoicing.
+
+**Self-hosted**
+
+InferenceFormation is open source under Apache 2.0. Self-hosted mode uses raw mode - send inference-provider-native input directly. The gateway handles authentication, polling, output handling, and error normalization. No metering, no connection to BabySea.
+
+**Plan eligibility**
+
+Available on Pro, Scale, and Enterprise plans.
+
+---
+
 ### Bring Your Own Key (BYOK)
 
 > January 1, 2027
